@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   PieChart, Pie, Cell, Tooltip as RTooltip, ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend, LabelList,
@@ -700,92 +700,94 @@ export default function ElectionTab(){
   const [tab,setTab]=useState("map");
   const [sel,setSel]=useState(null);
   const [scenario,setScenario]=useState(true);
+  const detailRef=useRef(null);
 
   const selD=DISTRICTS.find(function(d){return d.id===sel;});
-  const targets=DISTRICTS.filter(function(d){return d.grade>0;}).sort(function(a,b){return a.grade-b.grade;});
   const dd=sel?DONG_DATA[sel]:null;
 
-  // 동별 득표율 기준으로 정렬된 동 목록
   const sortedDongs=dd&&dd.dongVotes?Object.keys(dd.dongVotes).sort(function(a,b){
-    return dd.dongVotes[b].mr - dd.dongVotes[a].mr;
+    return dd.dongVotes[b].mr-dd.dongVotes[a].mr;
   }):[];
 
-  // 동별 득표율 BarChart 데이터
   const dongVoteChartData=sortedDongs.map(function(dong){
     const v=dd.dongVotes[dong];
     return {name:dong,민주:v.mr,국힘:v.pr};
   });
 
-  // 동별 인구 BarChart 데이터 (득표율과 동일 순서)
   const dongPopChartData=sortedDongs.filter(function(d){return dd.dongPop&&dd.dongPop[d];}).map(function(dong){
     const p=dd.dongPop[dong];
     return {name:dong,인구:p.pop};
   });
 
-  // 선거 결과 원형 그래프 데이터
   function pieData(p,m,kaeHyuk,joKuk){
     const etc_total=Math.max(0,Math.round((100-p-m)*10)/10);
-    const arr=[{name:"국힘",value:p},{name:"민주",value:m}];
-    if(kaeHyuk&&kaeHyuk>0.5) arr.push({name:"개혁신당",value:kaeHyuk});
-    if(joKuk&&joKuk>0.5) arr.push({name:"조국혁신당",value:joKuk});
+    const arr=[{name:"국힘",value:Math.round(p*100)/100},{name:"민주",value:Math.round(m*100)/100}];
+    if(kaeHyuk&&kaeHyuk>0.5) arr.push({name:"개혁신당",value:Math.round(kaeHyuk*100)/100});
+    if(joKuk&&joKuk>0.5) arr.push({name:"조국혁신당",value:Math.round(joKuk*100)/100});
     const named=(kaeHyuk||0)+(joKuk||0);
     const real_etc=Math.round((etc_total-named)*10)/10;
     if(real_etc>0.5) arr.push({name:"기타",value:real_etc});
     return arr;
   }
   const PIE_COLORS={"국힘":"#e84a4a","민주":"#2b6cb0","개혁신당":"#f97316","조국혁신당":"#0ea5e9","기타":"#94a3b8"};
-  // 22대 총선 기타표 = 개혁신당+조국혁신당+기타 (전국 평균 개혁신당 약8%, 조국혁신당 약12%)
+
   const g22_etc=selD?Math.max(0,Math.round((100-selD.g22.p-selD.g22.m)*10)/10):0;
-  const g22_kae=Math.min(g22_etc*0.4, 8.0); // 개혁신당
-  const g22_jok=Math.min(g22_etc*0.55, 13.0); // 조국혁신당
+  const g22_kae=Math.min(g22_etc*0.4,8.0);
+  const g22_jok=Math.min(g22_etc*0.55,13.0);
   const g22p_etc=selD&&selD.g22.pp!=null?Math.max(0,Math.round((100-selD.g22.pp-selD.g22.mp)*10)/10):0;
-  const g22p_kae=Math.min(g22p_etc*0.38, 9.0);
-  const g22p_jok=Math.min(g22p_etc*0.56, 14.0);
+  const g22p_kae=Math.min(g22p_etc*0.38,9.0);
+  const g22p_jok=Math.min(g22p_etc*0.56,14.0);
 
   const elecRows=selD?[
-    {label:"20대 대선 (2022.3)",     data:pieData(selD.d20.p,selD.d20.m,0,0)},
-    {label:"21대 대선 (2025.6)",     data:pieData(selD.d21.p,selD.d21.m,0,0)},
-    {label:"22대 총선 (2024.4)",     data:pieData(selD.g22.p,selD.g22.m,g22_kae,g22_jok)},
-    {label:"22대 총선 비례",         data:selD.g22.pp!=null?pieData(selD.g22.pp,selD.g22.mp,g22p_kae,g22p_jok):[{name:"데이터없음",value:100}]},
-    {label:"8회 지선 (2022.6)",      data:pieData(selD.j8.p,selD.j8.m,0,0)},
-    {label:"9회 지선 (2026.6)",      data:pieData(selD.j9.p,selD.j9.m,0,0)},
+    {label:"20대 대선 (2022.3)",  data:pieData(selD.d20.p,selD.d20.m,0,0)},
+    {label:"21대 대선 (2025.6)",  data:pieData(selD.d21.p,selD.d21.m,0,0)},
+    {label:"22대 총선 (2024.4)",  data:pieData(selD.g22.p,selD.g22.m,g22_kae,g22_jok)},
+    {label:"22대 총선 비례",      data:selD.g22.pp!=null?pieData(selD.g22.pp,selD.g22.mp,g22p_kae,g22p_jok):[{name:"데이터없음",value:100}]},
+    {label:"8회 지선 (2022.6)",   data:pieData(selD.j8.p,selD.j8.m,0,0)},
+    {label:"9회 지선 (2026.6)",   data:pieData(selD.j9.p,selD.j9.m,0,0)},
   ]:[];
+
+  function handleSelect(id){
+    const newSel=id===sel?null:id;
+    setSel(newSel);
+    if(newSel){
+      setTimeout(function(){
+        if(detailRef.current) detailRef.current.scrollIntoView({behavior:"smooth",block:"start"});
+      },80);
+    }
+  }
 
   return(
     <div style={{background:T.bg,minHeight:"100vh",fontFamily:"'Apple SD Gothic Neo','Pretendard',sans-serif",color:T.text,width:"calc(100vw - 40px)",marginLeft:"calc(50% - 50vw + 20px)"}}>
-      {/* 탭 바 */}
+      {/* 탭 */}
       <div style={{background:T.surface,borderBottom:"1px solid "+T.border,padding:"10px 20px",display:"flex",gap:4}}>
         {[["map","🗺️ 한강벨트 분석"],["ash","📡 23ASH"]].map(function(pair){
           const k=pair[0],lb=pair[1];
           return(
             <button key={k} onClick={function(){setTab(k); if(k==="map") setSel(null);}}
               style={{padding:"7px 22px",borderRadius:8,border:"none",cursor:"pointer",fontSize:13,fontWeight:tab===k?700:400,
-                background:tab===k?T.accent:"transparent",color:tab===k?"#fff":T.muted,transition:"all .15s"}}>{lb}</button>
+                background:tab===k?T.accent:"transparent",color:tab===k?"#fff":T.muted}}>{lb}</button>
           );
         })}
       </div>
 
       {tab==="map"&&(
         <div>
-          {/* 지도 헤더 */}
-          <div style={{padding:"6px 16px",fontSize:11,color:"#64748b",background:"#fffbeb",borderBottom:"1px solid "+T.border}}>
+          {/* 안내 */}
+          <div style={{padding:"7px 16px",fontSize:11,color:"#64748b",background:"#fffbeb",borderBottom:"1px solid "+T.border}}>
             🔴 빨간 테두리 = 9회 지선 오세훈(국힘) 승리 지역구 &nbsp;|&nbsp; 클릭 → 하단 상세 데이터
           </div>
 
-          {/* SVG 지도 — 전체 너비 */}
+          {/* SVG 지도 */}
           <div style={{background:"#f8fafd",padding:"0"}}>
-            <svg viewBox="0 0 1100 590" style={{width:"100%",display:"block"}}>
-
+            <svg viewBox="0 0 1100 520" style={{width:"100%",display:"block"}}>
               {/* 한강 */}
-              <path d="M50,255 Q150,248 245,252 Q342,257 415,250 Q452,242 490,222 Q525,205 575,184 Q623,205 673,229 Q708,238 758,222 Q806,205 856,181 Q905,165 1003,149"
-                stroke="#93c5fd" strokeWidth={18} fill="none" strokeLinecap="round" opacity={0.5}/>
-              <text x={550} y={205} fill="#3b82f6" fontSize={11} fontSize={9} textAnchor="middle" opacity={0.7}>한 강</text>
+              <path d="M50,215 Q150,208 255,212 Q340,216 400,210 Q440,202 490,208 Q540,215 575,200 Q610,185 660,188 Q710,205 760,218 Q810,215 870,202 Q930,185 1003,168"
+                stroke="#93c5fd" strokeWidth={13} fill="none" strokeLinecap="round" opacity={0.5}/>
+              <text x={400} y={205} fill="#3b82f6" fontSize={11} textAnchor="middle" opacity={0.7}>한 강</text>
+              <path d="M1020,160 L1002,168" stroke="#94a3b8" strokeWidth={1.2} strokeDasharray="4 3"/>
+              <text x={1023} y={157} fill="#64748b" fontSize={10}>경기도</text>
 
-              {/* 경기도 */}
-              <path d="M1020,136 L1002,144" stroke="#94a3b8" strokeWidth={1.2} strokeDasharray="4 3"/>
-              <text x={1023} y={132} fill="#64748b" fontSize={10}>경기도</text>
-
-              {/* hexagon 본체 */}
               {DISTRICTS.map(function(d){
                 const path=hexPath(d.cx,d.cy,d.rx,d.ry);
                 const isSel=sel===d.id;
@@ -793,203 +795,179 @@ export default function ElectionTab(){
                 const strokeC=d.oseh?"#ef4444":(d.pph?"#f87171":"#60a5fa");
                 const strokeW=d.oseh?2.5:(isSel?2.5:1.5);
                 return(
-                  <g key={d.id} style={{cursor:"pointer"}} onClick={function(){setSel(d.id===sel?null:d.id);}}>
+                  <g key={d.id} style={{cursor:"pointer"}} onClick={function(){handleSelect(d.id);}}>
                     <path d={hexPath(d.cx+2,d.cy+3,d.rx,d.ry)} fill="rgba(0,0,0,0.08)" style={{pointerEvents:"none"}}/>
                     <path d={path} fill={fillBase} stroke={strokeC} strokeWidth={strokeW} style={{transition:"all .15s"}}/>
                   </g>
                 );
               })}
-
-              {/* 레이블 */}
               {DISTRICTS.map(function(d){
                 const isSel=sel===d.id;
                 const textC=d.pph?"#7f1d1d":"#1e3a5f";
                 return(
                   <g key={d.id+"_lb"} style={{pointerEvents:"none"}}>
-                    <text x={d.cx} y={d.cy-4} textAnchor="middle" dominantBaseline="middle"
-                      fontSize={8.5} fontWeight={700} fill={isSel?"#fff":textC}>{d.name}</text>
-                    <text x={d.cx} y={d.cy+7} textAnchor="middle" dominantBaseline="middle"
-                      fontSize={7.5} fontWeight={400} fill={isSel?"rgba(255,255,255,0.9)":textC}>{d.sub}</text>
+                    <text x={d.cx} y={d.cy-4} textAnchor="middle" dominantBaseline="middle" fontSize={9} fontWeight={700} fill={isSel?"#fff":textC}>{d.name}</text>
+                    <text x={d.cx} y={d.cy+8} textAnchor="middle" dominantBaseline="middle" fontSize={8} fontWeight={400} fill={isSel?"rgba(255,255,255,0.9)":textC}>{d.sub}</text>
                   </g>
                 );
               })}
             </svg>
           </div>
 
-
-
           {/* 하단 상세 패널 */}
           {selD&&(
-            <div style={{padding:"16px",background:T.bg,borderTop:"2px solid "+T.accent}}>
+            <div ref={detailRef} style={{padding:"28px 32px",background:T.bg,borderTop:"3px solid "+T.accent}}>
+
               {/* 헤더 */}
-              <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:16,flexWrap:"wrap"}}>
+              <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:32,flexWrap:"wrap"}}>
                 <div>
-                  <span style={{fontSize:22,fontWeight:800}}>{selD.name}</span>
-                  <span style={{fontSize:14,color:T.muted,marginLeft:8}}>{selD.pph?"국힘":"민주"} ({selD.sub})</span>
+                  <span style={{fontSize:32,fontWeight:900}}>{selD.name}</span>
+                  <span style={{fontSize:17,color:T.muted,marginLeft:12}}>{selD.pph?"국힘":"민주"} ({selD.sub})</span>
                 </div>
                 {dd&&dd.chairman&&(
-                  <div style={{padding:"5px 14px",borderRadius:20,background:"#f0f4ff",border:"1px solid #c7d2fe",fontSize:13,color:"#4338ca",fontWeight:700}}>
+                  <div style={{padding:"7px 18px",borderRadius:20,background:"#f0f4ff",border:"1px solid #c7d2fe",fontSize:15,color:"#4338ca",fontWeight:700}}>
                     🏛 당협위원장: {dd.chairman}
                   </div>
                 )}
                 {selD.grade!==0&&(
-                  <div style={{padding:"4px 12px",borderRadius:16,fontSize:12,fontWeight:700,
-                    background:GM[selD.grade].fill,color:GM[selD.grade].color,border:"1px solid "+GM[selD.grade].stroke+"44"}}>
+                  <div style={{padding:"6px 16px",borderRadius:16,fontSize:14,fontWeight:700,background:GM[selD.grade].fill,color:GM[selD.grade].color,border:"1px solid "+GM[selD.grade].stroke+"44"}}>
                     {GM[selD.grade].label}
                   </div>
                 )}
                 {selD.oseh&&(
-                  <div style={{padding:"4px 12px",borderRadius:16,background:"#fee2e2",border:"1px solid #fca5a5",fontSize:12,color:"#b91c1c"}}>
+                  <div style={{padding:"6px 16px",borderRadius:16,background:"#fee2e2",border:"1px solid #fca5a5",fontSize:14,color:"#b91c1c"}}>
                     🔴 9회 지선 오세훈(국힘) 승리
                   </div>
                 )}
                 <button onClick={function(){setSel(null);}}
-                  style={{marginLeft:"auto",background:"none",border:"1px solid "+T.border,borderRadius:8,cursor:"pointer",fontSize:14,color:T.muted,padding:"4px 12px"}}>
+                  style={{marginLeft:"auto",background:"none",border:"1px solid "+T.border,borderRadius:8,cursor:"pointer",fontSize:15,color:T.muted,padding:"7px 18px"}}>
                   닫기 ×
                 </button>
               </div>
 
-              {/* 새 레이아웃: 좌(선거결과+탈환지표) | 우(동별그래프) */}
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,alignItems:"start"}}>
-
-                {/* 좌: 선거결과 3x2 + 탈환 핵심지표 */}
-                <div style={{display:"flex",flexDirection:"column",gap:12}}>
-
-                  {/* 선거결과 3줄 2열 원형 그래프 */}
-                  <div style={{background:T.surface,borderRadius:12,padding:16,border:"1px solid "+T.border}}>
-                    <div style={{fontSize:13,fontWeight:700,marginBottom:12,color:T.text}}>📊 선거 결과</div>
-                    {/* 행 타이틀 포함 3x2 */}
-                    {[["대선",[0,1]],["총선",[2,3]],["지선",[4,5]]].map(function(group,gi){
-                      const title=group[0]; const idxs=group[1];
-                      return(
-                        <div key={gi} style={{display:"flex",gap:6,alignItems:"stretch",marginBottom:gi<2?10:0}}>
-                          <div style={{width:24,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                            <div style={{fontSize:10,fontWeight:800,color:T.muted,writingMode:"vertical-rl",letterSpacing:2}}>{title}</div>
-                          </div>
-                          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,flex:1}}>
-                            {idxs.map(function(ri){
-                              const row=elecRows[ri]; if(!row) return null;
-                              return(
-                                <div key={ri} style={{background:T.bg,borderRadius:10,padding:"8px 6px",textAlign:"center"}}>
-                                  <div style={{fontSize:9,fontWeight:700,color:T.muted,marginBottom:2}}>{row.label}</div>
-                                  <ResponsiveContainer width="100%" height={175}>
-                                    <PieChart>
-                                      <Pie data={row.data} cx="50%" cy="50%" innerRadius={35} outerRadius={68}
-                                        startAngle={90} endAngle={-270} dataKey="value"
-                                        label={function(props){
-                                          const {cx,cy,midAngle,innerRadius,outerRadius,value}=props;
-                                          if(value<4) return null;
-                                          const RADIAN=Math.PI/180;
-                                          const r=innerRadius+(outerRadius-innerRadius)*0.58;
-                                          const x=cx+r*Math.cos(-midAngle*RADIAN);
-                                          const y=cy+r*Math.sin(-midAngle*RADIAN);
-                                          return <text x={x} y={y} fill="#fff" textAnchor="middle" dominantBaseline="central" fontSize={10} fontWeight={800}>{value}%</text>;
-                                        }}
-                                        labelLine={false}>
-                                        {row.data.map(function(entry,i){
-                                          return <Cell key={i} fill={PIE_COLORS[entry.name]||"#94a3b8"}/>;
-                                        })}
-                                      </Pie>
-                                      <RTooltip formatter={function(v,n){return [v+"%",n];}}/>
-                                    </PieChart>
-                                  </ResponsiveContainer>
-                                  <div style={{display:"flex",justifyContent:"center",gap:5,flexWrap:"wrap",marginTop:2}}>
-                                    {row.data.filter(function(e){return e.value>=1;}).map(function(entry,i){
-                                      return(
-                                        <div key={i} style={{fontSize:9,fontWeight:700,color:PIE_COLORS[entry.name]||"#94a3b8"}}>
-                                          {entry.name} {entry.value}%
-                                        </div>
-                                      );
-                                    })}
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* 탈환 핵심 지표 */}
-                  <div style={{background:T.surface,borderRadius:12,padding:16,border:"1px solid "+T.border}}>
-                    <div style={{fontSize:13,fontWeight:700,marginBottom:10,color:T.text}}>🎯 탈환 핵심 지표</div>
-                    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
-                      {[
-                        {lb:"22대 후보 격차",v:(selD.g22.p-selD.g22.m).toFixed(1)+"%p",c:(selD.g22.p-selD.g22.m)>0?"#16a34a":"#dc2626"},
-                        {lb:"22대 비례 격차",v:selD.g22.pp!=null?("+"+(selD.g22.pp-selD.g22.mp).toFixed(1)+"%p"):"N/A",c:"#16a34a"},
-                        {lb:"9회 지선 격차",v:(selD.j9.p-selD.j9.m).toFixed(1)+"%p",c:(selD.j9.p-selD.j9.m)>0?"#16a34a":"#dc2626"},
-                        {lb:"21대 대선 격차",v:(selD.d21.p-selD.d21.m).toFixed(1)+"%p",c:(selD.d21.p-selD.d21.m)>0?"#16a34a":"#dc2626"},
-                      ].map(function(m,i){
-                        return(
-                          <div key={i} style={{background:T.bg,borderRadius:8,padding:"10px 12px",border:"1px solid "+T.border}}>
-                            <div style={{fontSize:10,color:T.muted,marginBottom:3}}>{m.lb}</div>
-                            <div style={{fontSize:22,fontWeight:800,color:m.c}}>{m.v}</div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-
-                {/* 우: 동별 그래프 2줄 + 전략 시사점 */}
-                <div style={{display:"flex",flexDirection:"column",gap:12}}>
-
-                  {/* 동별 득표율 */}
-                  <div style={{background:T.surface,borderRadius:12,padding:16,border:"1px solid "+T.border}}>
-                    <div style={{fontSize:13,fontWeight:700,marginBottom:10,color:T.text}}>📊 동별 득표율 (22대 총선)</div>
-                    {dongVoteChartData.length>0?(
-                      <ResponsiveContainer width="100%" height={300}>
-                        <BarChart data={dongVoteChartData} margin={{top:22,right:8,left:0,bottom:20}}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
-                          <XAxis dataKey="name" tick={{fontSize:10,fill:T.muted}} angle={0} textAnchor="middle" interval={0}/>
-                          <YAxis tick={{fontSize:10}} domain={[0,100]} tickFormatter={function(v){return v+"%";}}/>
-                          <RTooltip formatter={function(v,n){return [v+"%",n];}}/>
-                          <Legend wrapperStyle={{fontSize:11}} verticalAlign="top"/>
-                          <Bar dataKey="민주" fill={T.pmi} radius={[3,3,0,0]}>
-                            <LabelList dataKey="민주" position="top" style={{fontSize:9,fill:T.pmi,fontWeight:700}} formatter={function(v){return v+"%";}}/>
-                          </Bar>
-                          <Bar dataKey="국힘" fill={T.pph} radius={[3,3,0,0]}>
-                            <LabelList dataKey="국힘" position="top" style={{fontSize:9,fill:T.pph,fontWeight:700}} formatter={function(v){return v+"%";}}/>
-                          </Bar>
-                        </BarChart>
-                      </ResponsiveContainer>
-                    ):(
-                      <div style={{color:T.muted,fontSize:12,padding:20,textAlign:"center"}}>데이터 없음</div>
-                    )}
-                  </div>
-
-                  {/* 동별 인구 */}
-                  <div style={{background:T.surface,borderRadius:12,padding:16,border:"1px solid "+T.border}}>
-                    <div style={{fontSize:13,fontWeight:700,marginBottom:10,color:T.text}}>👥 동별 인구 (2026년 5월 기준)</div>
-                    {dongPopChartData.length>0?(
-                      <ResponsiveContainer width="100%" height={300}>
-                        <BarChart data={dongPopChartData} margin={{top:22,right:8,left:20,bottom:20}}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
-                          <XAxis dataKey="name" tick={{fontSize:10,fill:T.muted}} angle={0} textAnchor="middle" interval={0}/>
-                          <YAxis tick={{fontSize:10}} tickFormatter={function(v){return v.toLocaleString();}}/>
-                          <RTooltip formatter={function(v){return [v.toLocaleString()+"명","인구"];}}/>
-                          <Bar dataKey="인구" fill="#6366f1" radius={[3,3,0,0]}>
-                            <LabelList dataKey="인구" position="top" style={{fontSize:9,fill:"#6366f1",fontWeight:700}} formatter={function(v){return v.toLocaleString();}}/>
-                          </Bar>
-                        </BarChart>
-                      </ResponsiveContainer>
-                    ):(
-                      <div style={{color:T.muted,fontSize:12,padding:20,textAlign:"center"}}>데이터 없음</div>
-                    )}
-                  </div>
-
-                  {/* 전략 및 시사점 */}
-                  {INSIGHTS[selD.id]&&(
-                    <div style={{background:"#fffbeb",borderRadius:12,padding:16,border:"1px solid #fde68a"}}>
-                      <div style={{fontSize:13,fontWeight:700,marginBottom:8,color:"#92400e"}}>💡 전략 및 시사점</div>
-                      <div style={{fontSize:13,color:"#78350f",lineHeight:1.8,fontWeight:500}}>
-                        {INSIGHTS[selD.id]}
+              {/* ① 최근 선거결과 */}
+              <div style={{background:T.surface,borderRadius:16,padding:32,border:"1px solid "+T.border,marginBottom:28}}>
+                <div style={{fontSize:24,fontWeight:800,marginBottom:28,color:T.text}}>📊 최근 선거결과</div>
+                {[["대선",[0,1]],["총선",[2,3]],["지선",[4,5]]].map(function(group,gi){
+                  const title=group[0]; const idxs=group[1];
+                  return(
+                    <div key={gi} style={{display:"flex",gap:16,alignItems:"stretch",marginBottom:gi<2?28:0}}>
+                      <div style={{width:44,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                        <div style={{fontSize:18,fontWeight:900,color:T.muted,writingMode:"vertical-rl",letterSpacing:3}}>{title}</div>
+                      </div>
+                      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:20,flex:1}}>
+                        {idxs.map(function(ri){
+                          const row=elecRows[ri]; if(!row) return null;
+                          return(
+                            <div key={ri} style={{background:T.bg,borderRadius:14,padding:"20px 16px",textAlign:"center",border:"1px solid "+T.border}}>
+                              <div style={{fontSize:18,fontWeight:800,color:T.text,marginBottom:12}}>{row.label}</div>
+                              <ResponsiveContainer width="100%" height={300}>
+                                <PieChart>
+                                  <Pie data={row.data} cx="50%" cy="50%" innerRadius={70} outerRadius={115}
+                                    startAngle={90} endAngle={-270} dataKey="value"
+                                    label={function(props){
+                                      const {cx,cy,midAngle,innerRadius,outerRadius,value}=props;
+                                      if(value<3) return null;
+                                      const R=Math.PI/180;
+                                      const r=innerRadius+(outerRadius-innerRadius)*0.55;
+                                      const x=cx+r*Math.cos(-midAngle*R);
+                                      const y=cy+r*Math.sin(-midAngle*R);
+                                      return <text x={x} y={y} fill="#fff" textAnchor="middle" dominantBaseline="central" fontSize={15} fontWeight={900}>{value.toFixed(2)}%</text>;
+                                    }}
+                                    labelLine={false}>
+                                    {row.data.map(function(entry,i){return <Cell key={i} fill={PIE_COLORS[entry.name]||"#94a3b8"}/>;  })}
+                                  </Pie>
+                                  <RTooltip formatter={function(v,n){return [v.toFixed(2)+"%",n];}}/>
+                                </PieChart>
+                              </ResponsiveContainer>
+                              <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap",marginTop:10}}>
+                                {row.data.filter(function(e){return e.value>=1;}).map(function(entry,i){
+                                  return(
+                                    <div key={i} style={{fontSize:14,fontWeight:800,color:PIE_COLORS[entry.name]||"#94a3b8"}}>
+                                      {entry.name} {entry.value.toFixed(2)}%
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
-                  )}
+                  );
+                })}
+              </div>
+
+              {/* ② 탈환 핵심 지표 */}
+              <div style={{background:T.surface,borderRadius:16,padding:32,border:"1px solid "+T.border,marginBottom:28}}>
+                <div style={{fontSize:24,fontWeight:800,marginBottom:24,color:T.text}}>🎯 탈환 핵심 지표</div>
+                <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
+                  {[
+                    {lb:"22대 후보 격차",v:(selD.g22.p-selD.g22.m).toFixed(2)+"%p",c:(selD.g22.p-selD.g22.m)>0?"#16a34a":"#dc2626"},
+                    {lb:"22대 비례 격차",v:selD.g22.pp!=null?("+"+(selD.g22.pp-selD.g22.mp).toFixed(2)+"%p"):"N/A",c:"#16a34a"},
+                    {lb:"9회 지선 격차",v:(selD.j9.p-selD.j9.m).toFixed(2)+"%p",c:(selD.j9.p-selD.j9.m)>0?"#16a34a":"#dc2626"},
+                    {lb:"21대 대선 격차",v:(selD.d21.p-selD.d21.m).toFixed(2)+"%p",c:(selD.d21.p-selD.d21.m)>0?"#16a34a":"#dc2626"},
+                  ].map(function(m,i){
+                    return(
+                      <div key={i} style={{background:T.bg,borderRadius:14,padding:"24px 20px",border:"1px solid "+T.border,textAlign:"center"}}>
+                        <div style={{fontSize:14,color:T.muted,marginBottom:10}}>{m.lb}</div>
+                        <div style={{fontSize:40,fontWeight:900,color:m.c}}>{m.v}</div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
+
+              {/* ③ 동별 득표율 */}
+              {dd&&sortedDongs.length>0&&(
+                <div style={{background:T.surface,borderRadius:16,padding:32,border:"1px solid "+T.border,marginBottom:28}}>
+                  <div style={{fontSize:24,fontWeight:800,marginBottom:24,color:T.text}}>📊 동별 득표율 (22대 총선)</div>
+                  <ResponsiveContainer width="100%" height={400}>
+                    <BarChart data={dongVoteChartData} margin={{top:30,right:20,left:0,bottom:20}}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
+                      <XAxis dataKey="name" tick={{fontSize:14,fill:T.muted}} interval={0}/>
+                      <YAxis tick={{fontSize:13}} domain={[0,100]} tickFormatter={function(v){return v+"%";}}/>
+                      <RTooltip formatter={function(v,n){return [v.toFixed(2)+"%",n];}}/>
+                      <Legend wrapperStyle={{fontSize:15,paddingTop:10}} verticalAlign="top"/>
+                      <Bar dataKey="민주" fill={T.pmi} radius={[4,4,0,0]}>
+                        <LabelList dataKey="민주" position="top" style={{fontSize:12,fill:T.pmi,fontWeight:700}} formatter={function(v){return v.toFixed(1)+"%";}}/>
+                      </Bar>
+                      <Bar dataKey="국힘" fill={T.pph} radius={[4,4,0,0]}>
+                        <LabelList dataKey="국힘" position="top" style={{fontSize:12,fill:T.pph,fontWeight:700}} formatter={function(v){return v.toFixed(1)+"%";}}/>
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              )}
+
+              {/* ④ 동별 인구 */}
+              {dd&&dongPopChartData.length>0&&(
+                <div style={{background:T.surface,borderRadius:16,padding:32,border:"1px solid "+T.border,marginBottom:28}}>
+                  <div style={{fontSize:24,fontWeight:800,marginBottom:24,color:T.text}}>👥 동별 인구 (2026년 5월 기준)</div>
+                  <ResponsiveContainer width="100%" height={400}>
+                    <BarChart data={dongPopChartData} margin={{top:30,right:20,left:30,bottom:20}}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
+                      <XAxis dataKey="name" tick={{fontSize:14,fill:T.muted}} interval={0}/>
+                      <YAxis tick={{fontSize:13}} tickFormatter={function(v){return v.toLocaleString();}}/>
+                      <RTooltip formatter={function(v){return [v.toLocaleString()+"명","인구"];}}/>
+                      <Bar dataKey="인구" fill="#6366f1" radius={[4,4,0,0]}>
+                        <LabelList dataKey="인구" position="top" style={{fontSize:12,fill:"#6366f1",fontWeight:700}} formatter={function(v){return v.toLocaleString();}}/>
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              )}
+
+              {/* ⑤ 전략 및 시사점 */}
+              {INSIGHTS[selD.id]&&(
+                <div style={{background:"#fffbeb",borderRadius:16,padding:32,border:"1px solid #fde68a",marginBottom:28}}>
+                  <div style={{fontSize:24,fontWeight:800,marginBottom:18,color:"#92400e"}}>💡 전략 및 시사점</div>
+                  <div style={{fontSize:17,color:"#78350f",lineHeight:2.0,fontWeight:500}}>
+                    {INSIGHTS[selD.id]}
+                  </div>
+                </div>
+              )}
+
             </div>
           )}
         </div>
@@ -997,41 +975,49 @@ export default function ElectionTab(){
 
       {/* 23ASH 탭 */}
       {tab==="ash"&&(
-        <div style={{padding:"18px 22px",overflowY:"auto"}}>
-          <div style={{background:T.surface,borderRadius:14,padding:"18px 8px 14px",border:"1px solid "+T.border}}>
-            <div style={{paddingLeft:14,marginBottom:12,display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
-              <span style={{fontSize:14,fontWeight:700}}>📡 역대 대통령 지지율 + 이재명 정부 시나리오 (2008~2028)</span>
+        <div style={{padding:"24px 32px"}}>
+          <div style={{background:T.surface,borderRadius:16,padding:"24px 16px 20px",border:"1px solid "+T.border}}>
+            <div style={{paddingLeft:16,marginBottom:16,display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+              <span style={{fontSize:16,fontWeight:700}}>📡 역대 대통령 지지율 + 이재명 정부 시나리오 (2008~2028)</span>
               <button onClick={function(){setScenario(function(s){return !s;});}}
-                style={{marginLeft:"auto",padding:"4px 13px",borderRadius:16,border:"1px solid "+T.border,
-                  background:scenario?T.accent:"transparent",color:scenario?"#fff":T.muted,cursor:"pointer",fontSize:11}}>
+                style={{marginLeft:"auto",padding:"5px 16px",borderRadius:16,border:"1px solid "+T.border,
+                  background:scenario?T.accent:"transparent",color:scenario?"#fff":T.muted,cursor:"pointer",fontSize:12}}>
                 {scenario?"✅ 예측 ON":"예측 OFF"}
               </button>
             </div>
-            <ResponsiveContainer width="100%" height={320}>
+            <ResponsiveContainer width="100%" height={360}>
               <LineChart data={APPROVAL} margin={{top:8,right:20,left:-10,bottom:8}}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
-                <XAxis dataKey="lb" tick={{fontSize:8,fill:T.muted}} interval={3}/>
-                <YAxis domain={[0,90]} tickFormatter={function(v){return v+"%";}} tick={{fontSize:10,fill:T.muted}}/>
-                <RTooltip content={<CTip/>}/>
+                <XAxis dataKey="lb" tick={{fontSize:9,fill:T.muted}} interval={3}/>
+                <YAxis domain={[0,90]} tickFormatter={function(v){return v+"%";}} tick={{fontSize:11,fill:T.muted}}/>
+                <RTooltip content={function(p){
+                  if(!p.active||!p.payload||!p.payload.length) return null;
+                  const d=p.payload[0].payload;
+                  const PC={"mb":"#e84a4a","pk":"#8b5cf6","mn":"#2b6cb0","ys":"#f97316","lj":"#059669"};
+                  const PL={"mb":"이명박","pk":"박근혜","mn":"문재인","ys":"윤석열","lj":"이재명"};
+                  return <div style={{background:"#fff",border:"1px solid #e2e8f0",borderRadius:8,padding:"8px 12px",fontSize:12}}>
+                    <b>{d.lb}</b>
+                    {p.payload.filter(function(x){return x.value!=null;}).map(function(x,i){
+                      return <div key={i} style={{color:PC[x.dataKey]||"#888"}}>{PL[x.dataKey]||x.dataKey}: <b>{x.value}%</b></div>;
+                    })}
+                  </div>;
+                }}/>
                 <ReferenceLine y={50} stroke="#e2e8f0" strokeDasharray="4 3"/>
                 <ReferenceLine y={30} stroke="#fecaca" strokeDasharray="3 2"/>
                 {scenario&&<ReferenceArea x1="'26②" x2="'28②" fill="#f0f4ff" fillOpacity={0.5}/>}
                 {["mb","pk","mn","ys","lj"].map(function(k){
+                  const PC={"mb":"#e84a4a","pk":"#8b5cf6","mn":"#2b6cb0","ys":"#f97316","lj":"#059669"};
                   return <Line key={k} type="monotone" dataKey={k} stroke={PC[k]} strokeWidth={2.5} dot={false} connectNulls={false}/>;
                 })}
-                {scenario&&(
-                  <Line type="monotone" dataKey="lj_b" stroke="#059669" strokeWidth={2} strokeDasharray="7 3" dot={false} connectNulls={false}/>
-                )}
+                {scenario&&<Line type="monotone" dataKey="lj_b" stroke="#059669" strokeWidth={2} strokeDasharray="7 3" dot={false} connectNulls={false}/>}
               </LineChart>
             </ResponsiveContainer>
-            <div style={{display:"flex",gap:14,paddingLeft:16,flexWrap:"wrap",marginTop:4}}>
+            <div style={{display:"flex",gap:16,paddingLeft:16,flexWrap:"wrap",marginTop:6}}>
               {["이명박","박근혜","문재인","윤석열","이재명(실측)"].map(function(n,i){
                 const cols=["#e84a4a","#8b5cf6","#2b6cb0","#f97316","#059669"];
-                return(
-                  <div key={n} style={{display:"flex",alignItems:"center",gap:4,fontSize:11}}>
-                    <div style={{width:18,height:3,background:cols[i],borderRadius:2}}/><span style={{color:cols[i],fontWeight:600}}>{n}</span>
-                  </div>
-                );
+                return <div key={n} style={{display:"flex",alignItems:"center",gap:5,fontSize:12}}>
+                  <div style={{width:20,height:3,background:cols[i],borderRadius:2}}/><span style={{color:cols[i],fontWeight:600}}>{n}</span>
+                </div>;
               })}
             </div>
           </div>
