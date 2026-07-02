@@ -575,7 +575,7 @@ const DISTRICTS = [
     j9:{p:50.5,m:46.7,pp:49.0,mp:51.0}, d21:{p:41.5,m:45.9}, g22:{p:49.0,m:50.2,pp:37.1,mp:26.2}, j8:{p:60.1,m:38.2,pp:null,mp:null}, d20:{p:51.6,m:44.6} },
   { id:"mapo_gap",       name:"마포갑",   sub:"조정훈",  pph:true,  oseh:false, cx:280, cy:180, rx:41, ry:31, grade:0,  note:"22대 국힘 조정훈 당선",
     j9:{p:49.9,m:49.6,pp:45.8,mp:54.2}, d21:{p:39.1,m:48.4}, g22:{p:48.3,m:47.7,pp:34.6,mp:25.2}, j8:{p:56.6,m:40.8,pp:52.2,mp:47.8}, d20:{p:49.0,m:46.5} },
-  { id:"yongsan",        name:"용산",     sub:"권영세",  pph:true,  oseh:true,  cx:376, cy:180, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
+  { id:"yongsan",        name:"용산",     sub:"권영세",  pph:true,  oseh:true,  cx:370, cy:205, rx:49, ry:36, grade:-1, note:"22대 국힘 현역",
     j9:{p:57.1,m:40.2,pp:55.3,mp:44.7}, d21:{p:47.6,m:41.1}, g22:{p:51.8,m:47.0,pp:42.3,mp:22.2}, j8:{p:64.9,m:33.3,pp:null,mp:null}, d20:{p:56.4,m:39.9} },
   { id:"jsd_eul",        name:"중성동을", sub:"박성준",  pph:false, oseh:false, cx:472, cy:162, rx:41, ry:31, grade:1,  note:"후보격차 -2.3%p / 비례+14.0%p",
     j9:{p:49.6,m:47.9,pp:48.6,mp:51.4}, d21:{p:42.0,m:46.8}, g22:{p:48.5,m:50.8,pp:38.8,mp:24.8}, j8:{p:58.5,m:39.9,pp:54.5,mp:45.5}, d20:{p:51.0,m:45.4} },
@@ -585,11 +585,11 @@ const DISTRICTS = [
     j9:{p:48.7,m:48.6,pp:47.3,mp:52.6}, d21:{p:39.9,m:48.1}, g22:{p:47.5,m:52.5,pp:35.8,mp:28.6}, j8:{p:58.3,m:40.0,pp:53.6,mp:46.4}, d20:{p:48.8,m:47.2} },
   { id:"gwj_eul",        name:"광진을",   sub:"고민정",  pph:false, oseh:false, cx:676, cy:168, rx:41, ry:31, grade:2,  note:"후보격차 -3.9%p / 비례+7.2%p",
     j9:{p:48.7,m:48.6,pp:47.3,mp:52.6}, d21:{p:39.9,m:48.1}, g22:{p:47.6,m:51.5,pp:35.8,mp:28.6}, j8:{p:58.3,m:40.0,pp:53.6,mp:46.4}, d20:{p:48.8,m:47.2} },
-  { id:"gdd_gap",        name:"강동갑",   sub:"진선미",  pph:false, oseh:false, cx:840, cy:230, rx:41, ry:31, grade:1,  note:"후보격차 -2.2%p / 비례+12.1%p",
+  { id:"gdd_gap",        name:"강동갑",   sub:"진선미",  pph:false, oseh:false, cx:876, cy:206, rx:41, ry:31, grade:1,  note:"후보격차 -2.2%p / 비례+12.1%p",
     j9:{p:50.6,m:46.9,pp:49.9,mp:50.1}, d21:{p:43.0,m:46.2}, g22:{p:47.9,m:50.1,pp:38.1,mp:26.0}, j8:{p:60.6,m:37.9,pp:56.0,mp:40.1}, d20:{p:51.7,m:44.8} },
-  { id:"gdd_eul",        name:"강동을",   sub:"이해식",  pph:false, oseh:false, cx:758, cy:268, rx:41, ry:31, grade:3,  note:"후보격차 -8.8%p / 비례+12.1%p",
+  { id:"gdd_eul",        name:"강동을",   sub:"이해식",  pph:false, oseh:false, cx:794, cy:268, rx:41, ry:31, grade:3,  note:"후보격차 -8.8%p / 비례+12.1%p",
     j9:{p:50.6,m:46.9,pp:49.9,mp:50.1}, d21:{p:43.0,m:46.2}, g22:{p:44.7,m:53.5,pp:38.1,mp:26.0}, j8:{p:60.6,m:37.9,pp:56.0,mp:40.1}, d20:{p:51.7,m:44.8} },
-  { id:"hanam",          name:"하남갑",   sub:"이광재",  pph:false, oseh:false, cx:930, cy:270, rx:49, ry:36, grade:1,  note:"후보격차 -1.2%p / 비례+9.7%p",
+  { id:"hanam",          name:"하남갑",   sub:"이광재",  pph:false, oseh:false, cx:900, cy:300, rx:49, ry:36, grade:1,  note:"후보격차 -1.2%p / 비례+9.7%p",
     j9:{p:39.4,m:55.0,pp:45.5,mp:54.5}, d21:{p:39.5,m:50.7}, g22:{p:49.4,m:50.6,pp:35.7,mp:26.0}, j8:{p:50.5,m:47.9,pp:52.9,mp:47.1}, d20:{p:48.3,m:48.7} },
   { id:"dja_gap",        name:"동작갑",   sub:"김병기",  pph:false, oseh:false, cx:272, cy:350, rx:41, ry:31, grade:2,  note:"후보격차 -5.5%p / 비례+10.8%p",
     j9:{p:49.6,m:47.2,pp:43.4,mp:49.4}, d21:{p:40.9,m:46.9}, g22:{p:45.0,m:50.5,pp:36.4,mp:25.6}, j8:{p:58.1,m:40.1,pp:null,mp:null}, d20:{p:50.5,m:45.7} },
@@ -603,11 +603,11 @@ const DISTRICTS = [
     j9:{p:66.0,m:31.9,pp:66.1,mp:33.9}, d21:{p:56.6,m:32.2}, g22:{p:58.6,m:41.4,pp:50.3,mp:14.9}, j8:{p:74.4,m:24.5,pp:72.2,mp:27.8}, d20:{p:67.0,m:30.3} },
   { id:"seocho_gap",     name:"서초갑",   sub:"조은희",  pph:true,  oseh:true,  cx:436, cy:290, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
     j9:{p:66.1,m:33.9,pp:66.1,mp:33.9}, d21:{p:66.0,m:31.9}, g22:{p:65.96,m:31.92,pp:50.3,mp:14.9}, j8:{p:74.4,m:24.5,pp:72.2,mp:27.8}, d20:{p:67.0,m:30.3} },
-  { id:"spg",            name:"송파갑",   sub:"박정훈",  pph:true,  oseh:true,  cx:660, cy:268, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
+  { id:"spg",            name:"송파갑",   sub:"박정훈",  pph:true,  oseh:true,  cx:710, cy:268, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
     j9:{p:54.8,m:46.9,pp:54.0,mp:43.0}, d21:{p:46.6,m:42.1}, g22:{p:47.38,m:52.61,pp:41.9,mp:22.1}, j8:{p:64.7,m:34.0,pp:60.9,mp:37.7}, d20:{p:56.8,m:40.2} },
-  { id:"spe",            name:"송파을",   sub:"배현진",  pph:true,  oseh:true,  cx:660, cy:402, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
+  { id:"spe",            name:"송파을",   sub:"배현진",  pph:true,  oseh:true,  cx:628, cy:304, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
     j9:{p:54.8,m:46.9,pp:54.0,mp:43.0}, d21:{p:46.6,m:42.1}, g22:{p:44.68,m:53.55,pp:38.08,mp:26.01}, j8:{p:55.95,m:40.07,pp:55.95,mp:40.07}, d20:{p:51.7,m:44.8} },
-  { id:"spb",            name:"송파병",   sub:"남인순",  pph:false, oseh:false, cx:660, cy:340, rx:41, ry:31, grade:1,  note:"후보격차 -2.1%p / 비례+19.8%p ★",
+  { id:"spb",            name:"송파병",   sub:"남인순",  pph:false, oseh:false, cx:710, cy:340, rx:41, ry:31, grade:1,  note:"후보격차 -2.1%p / 비례+19.8%p ★",
     j9:{p:54.8,m:46.9,pp:54.0,mp:43.0}, d21:{p:46.6,m:42.1}, g22:{p:48.9,m:51.0,pp:41.9,mp:22.1}, j8:{p:64.7,m:34.0,pp:60.9,mp:37.7}, d20:{p:56.8,m:40.2} },
 ];
 
@@ -881,7 +881,7 @@ export default function ElectionTab(){
                               <div style={{fontSize:18,fontWeight:800,color:T.text,marginBottom:12}}>{row.label}</div>
                               <ResponsiveContainer width="100%" height={320}>
                                 <PieChart>
-                                  <Pie data={row.data} cx="50%" cy="50%" innerRadius={90} outerRadius={135}
+                                  <Pie data={row.data} cx="50%" cy="50%" innerRadius={0} outerRadius={130}
                                     startAngle={90} endAngle={-270} dataKey="value"
                                     label={function(props){
                                       const {cx,cy,midAngle,innerRadius,outerRadius,value,name}=props;
