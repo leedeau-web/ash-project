@@ -585,7 +585,7 @@ const DISTRICTS = [
     j9:{p:48.7,m:48.6,pp:47.3,mp:52.6}, d21:{p:39.9,m:48.1}, g22:{p:47.5,m:52.5,pp:35.8,mp:28.6}, j8:{p:58.3,m:40.0,pp:53.6,mp:46.4}, d20:{p:48.8,m:47.2} },
   { id:"gwj_eul",        name:"광진을",   sub:"고민정",  pph:false, oseh:false, cx:676, cy:168, rx:41, ry:31, grade:2,  note:"후보격차 -3.9%p / 비례+7.2%p",
     j9:{p:48.7,m:48.6,pp:47.3,mp:52.6}, d21:{p:39.9,m:48.1}, g22:{p:47.6,m:51.5,pp:35.8,mp:28.6}, j8:{p:58.3,m:40.0,pp:53.6,mp:46.4}, d20:{p:48.8,m:47.2} },
-  { id:"gdd_gap",        name:"강동갑",   sub:"진선미",  pph:false, oseh:false, cx:876, cy:216, rx:41, ry:31, grade:1,  note:"후보격차 -2.2%p / 비례+12.1%p",
+  { id:"gdd_gap",        name:"강동갑",   sub:"진선미",  pph:false, oseh:false, cx:876, cy:226, rx:41, ry:31, grade:1,  note:"후보격차 -2.2%p / 비례+12.1%p",
     j9:{p:50.6,m:46.9,pp:49.9,mp:50.1}, d21:{p:43.0,m:46.2}, g22:{p:47.9,m:50.1,pp:38.1,mp:26.0}, j8:{p:60.6,m:37.9,pp:56.0,mp:40.1}, d20:{p:51.7,m:44.8} },
   { id:"gdd_eul",        name:"강동을",   sub:"이해식",  pph:false, oseh:false, cx:794, cy:268, rx:41, ry:31, grade:3,  note:"후보격차 -8.8%p / 비례+12.1%p",
     j9:{p:50.6,m:46.9,pp:49.9,mp:50.1}, d21:{p:43.0,m:46.2}, g22:{p:44.7,m:53.5,pp:38.1,mp:26.0}, j8:{p:60.6,m:37.9,pp:56.0,mp:40.1}, d20:{p:51.7,m:44.8} },
@@ -1013,7 +1013,7 @@ export default function ElectionTab(){
             <svg viewBox="0 0 1100 520" style={{width:"100%",display:"block"}}>
               <path d="M50,215 Q150,208 255,212 Q340,216 400,210 Q440,202 490,208 Q540,215 575,200 Q610,185 660,188 Q710,205 760,218 Q810,215 870,202 Q930,185 1003,168"
                 stroke="#93c5fd" strokeWidth={13} fill="none" strokeLinecap="round" opacity={0.5}/>
-              <text x={400} y={205} fill="#3b82f6" fontSize={11} textAnchor="middle" opacity={0.7}>한 강</text>
+              <text x={420} y={205} fill="#3b82f6" fontSize={11} textAnchor="middle" opacity={0.7}>한 강</text>
               <path d="M1020,160 L1002,168" stroke="#94a3b8" strokeWidth={1.2} strokeDasharray="4 3"/>
               <text x={1023} y={157} fill="#64748b" fontSize={10}>경기도</text>
 
