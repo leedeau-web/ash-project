@@ -332,7 +332,8 @@ const DONG_DATA = {
     "반포3동": {e:13706,v:9339,m:2651,p:6595,mr:28.7,pr:71.3},
     "반포4동": {e:15846,v:11314,m:3593,p:7598,mr:32.1,pr:67.9},
     "방배본동": {e:12804,v:8734,m:3020,p:5586,mr:35.1,pr:64.9},
-    "방배1동": {e:17368,v:11920,m:4149,p:7633,mr:35.2,pr:64.8}
+    "방배1동": {e:17368,v:11920,m:4149,p:7633,mr:35.2,pr:64.8},
+    "방배4동": {e:12843,v:7395,m:2225,p:5082,mr:30.5,pr:69.5}
     },
     dongPop: {
     "잠원동": {pop:34120,hh:13183},
@@ -342,7 +343,8 @@ const DONG_DATA = {
     "반포3동": {pop:23573,hh:8227},
     "반포4동": {pop:17905,hh:6847},
     "방배본동": {pop:19834,hh:7835},
-    "방배1동": {pop:16304,hh:7561}
+    "방배1동": {pop:16304,hh:7561},
+    "방배4동": {pop:25646,hh:10646}
     },
   },
   gnm_gap: {
@@ -420,7 +422,8 @@ const DONG_DATA = {
     "오륜동": {e:19711,v:12784,m:6506,p:5821,mr:52.8,pr:47.2},
     "송파1동": {e:14898,v:11045,m:4671,p:5996,mr:43.8,pr:56.2},
     "송파2동": {e:15381,v:11714,m:4383,p:6900,mr:38.8,pr:61.2},
-    "잠실4동": {e:13037,v:9708,m:3239,p:6127,mr:34.6,pr:65.4}
+    "잠실4동": {e:13037,v:9708,m:3239,p:6127,mr:34.6,pr:65.4},
+    "잠실6동": {e:8292,v:4964,m:1316,p:3453,mr:27.6,pr:72.4}
     },
     dongPop: {
     "풍납1동": {pop:10591,hh:5116},
@@ -430,7 +433,8 @@ const DONG_DATA = {
     "오륜동": {pop:17388,hh:5873},
     "송파1동": {pop:22836,hh:12523},
     "송파2동": {pop:18162,hh:7188},
-    "잠실4동": {pop:32057,hh:11132}
+    "잠실4동": {pop:32057,hh:11132},
+    "잠실6동": {pop:16063,hh:5770}
     },
   },
   spe: {
@@ -442,7 +446,8 @@ const DONG_DATA = {
     "문정2동": {e:23080,v:13965,m:6889,p:6890,mr:50.0,pr:50.0},
     "잠실본동": {e:26105,v:19872,m:7696,p:11967,mr:39.1,pr:60.9},
     "잠실2동": {e:24071,v:17965,m:5201,p:12590,mr:29.2,pr:70.8},
-    "잠실3동": {e:8021,v:6235,m:1702,p:4474,mr:27.6,pr:72.4}
+    "잠실3동": {e:8021,v:6235,m:1702,p:4474,mr:27.6,pr:72.4},
+    "잠실7동": {e:5346,v:3560,m:754,p:2773,mr:21.4,pr:78.6}
     },
     dongPop: {
     "석촌동": {pop:29948,hh:17091},
@@ -451,7 +456,8 @@ const DONG_DATA = {
     "문정2동": {pop:28571,hh:15824},
     "잠실본동": {pop:27033,hh:16014},
     "잠실2동": {pop:34514,hh:11520},
-    "잠실3동": {pop:33344,hh:11777}
+    "잠실3동": {pop:33344,hh:11777},
+    "잠실7동": {pop:9290,hh:3362}
     },
   },
   spb: {
@@ -567,23 +573,23 @@ const DISTRICTS = [
     j9:{p:50.5,m:46.7,pp:49.0,mp:51.0}, d21:{p:41.5,m:45.9}, g22:{p:41.7,m:54.5,pp:37.1,mp:26.2}, j8:{p:60.1,m:38.2,pp:null,mp:null}, d20:{p:51.6,m:44.6} },
   { id:"ydeungpo_eul",   name:"영등포을", sub:"김민석",  pph:false, oseh:false, cx:272, cy:288, rx:41, ry:31, grade:1,  note:"후보격차 -1.2%p / 비례+10.9%p",
     j9:{p:50.5,m:46.7,pp:49.0,mp:51.0}, d21:{p:41.5,m:45.9}, g22:{p:49.0,m:50.2,pp:37.1,mp:26.2}, j8:{p:60.1,m:38.2,pp:null,mp:null}, d20:{p:51.6,m:44.6} },
-  { id:"mapo_gap",       name:"마포갑",   sub:"조정훈",  pph:true,  oseh:false, cx:280, cy:190, rx:41, ry:31, grade:0,  note:"22대 국힘 조정훈 당선",
+  { id:"mapo_gap",       name:"마포갑",   sub:"조정훈",  pph:true,  oseh:false, cx:280, cy:180, rx:41, ry:31, grade:0,  note:"22대 국힘 조정훈 당선",
     j9:{p:49.9,m:49.6,pp:45.8,mp:54.2}, d21:{p:39.1,m:48.4}, g22:{p:48.3,m:47.7,pp:34.6,mp:25.2}, j8:{p:56.6,m:40.8,pp:52.2,mp:47.8}, d20:{p:49.0,m:46.5} },
-  { id:"yongsan",        name:"용산",     sub:"권영세",  pph:true,  oseh:true,  cx:376, cy:190, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
+  { id:"yongsan",        name:"용산",     sub:"권영세",  pph:true,  oseh:true,  cx:376, cy:180, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
     j9:{p:57.1,m:40.2,pp:55.3,mp:44.7}, d21:{p:47.6,m:41.1}, g22:{p:51.8,m:47.0,pp:42.3,mp:22.2}, j8:{p:64.9,m:33.3,pp:null,mp:null}, d20:{p:56.4,m:39.9} },
   { id:"jsd_eul",        name:"중성동을", sub:"박성준",  pph:false, oseh:false, cx:472, cy:162, rx:41, ry:31, grade:1,  note:"후보격차 -2.3%p / 비례+14.0%p",
     j9:{p:49.6,m:47.9,pp:48.6,mp:51.4}, d21:{p:42.0,m:46.8}, g22:{p:48.5,m:50.8,pp:38.8,mp:24.8}, j8:{p:58.5,m:39.9,pp:54.5,mp:45.5}, d20:{p:51.0,m:45.4} },
   { id:"jsd_gap",        name:"중성동갑", sub:"전현희",  pph:false, oseh:false, cx:554, cy:162, rx:41, ry:31, grade:2,  note:"후보격차 -5.2%p / 비례+14.0%p",
     j9:{p:49.6,m:47.9,pp:48.6,mp:51.4}, d21:{p:42.0,m:46.8}, g22:{p:47.4,m:52.6,pp:38.8,mp:24.8}, j8:{p:58.5,m:39.9,pp:54.5,mp:45.5}, d20:{p:51.0,m:45.4} },
-  { id:"gwj_gap",        name:"광진갑",   sub:"이정헌",  pph:false, oseh:false, cx:758, cy:178, rx:41, ry:31, grade:2,  note:"후보격차 -5.0%p / 비례+7.2%p",
+  { id:"gwj_gap",        name:"광진갑",   sub:"이정헌",  pph:false, oseh:false, cx:758, cy:168, rx:41, ry:31, grade:2,  note:"후보격차 -5.0%p / 비례+7.2%p",
     j9:{p:48.7,m:48.6,pp:47.3,mp:52.6}, d21:{p:39.9,m:48.1}, g22:{p:47.5,m:52.5,pp:35.8,mp:28.6}, j8:{p:58.3,m:40.0,pp:53.6,mp:46.4}, d20:{p:48.8,m:47.2} },
-  { id:"gwj_eul",        name:"광진을",   sub:"고민정",  pph:false, oseh:false, cx:676, cy:178, rx:41, ry:31, grade:2,  note:"후보격차 -3.9%p / 비례+7.2%p",
+  { id:"gwj_eul",        name:"광진을",   sub:"고민정",  pph:false, oseh:false, cx:676, cy:168, rx:41, ry:31, grade:2,  note:"후보격차 -3.9%p / 비례+7.2%p",
     j9:{p:48.7,m:48.6,pp:47.3,mp:52.6}, d21:{p:39.9,m:48.1}, g22:{p:47.6,m:51.5,pp:35.8,mp:28.6}, j8:{p:58.3,m:40.0,pp:53.6,mp:46.4}, d20:{p:48.8,m:47.2} },
-  { id:"gdd_gap",        name:"강동갑",   sub:"진선미",  pph:false, oseh:false, cx:820, cy:240, rx:41, ry:31, grade:1,  note:"후보격차 -2.2%p / 비례+12.1%p",
+  { id:"gdd_gap",        name:"강동갑",   sub:"진선미",  pph:false, oseh:false, cx:840, cy:230, rx:41, ry:31, grade:1,  note:"후보격차 -2.2%p / 비례+12.1%p",
     j9:{p:50.6,m:46.9,pp:49.9,mp:50.1}, d21:{p:43.0,m:46.2}, g22:{p:47.9,m:50.1,pp:38.1,mp:26.0}, j8:{p:60.6,m:37.9,pp:56.0,mp:40.1}, d20:{p:51.7,m:44.8} },
-  { id:"gdd_eul",        name:"강동을",   sub:"이해식",  pph:false, oseh:false, cx:840, cy:220, rx:41, ry:31, grade:3,  note:"후보격차 -8.8%p / 비례+12.1%p",
+  { id:"gdd_eul",        name:"강동을",   sub:"이해식",  pph:false, oseh:false, cx:758, cy:268, rx:41, ry:31, grade:3,  note:"후보격차 -8.8%p / 비례+12.1%p",
     j9:{p:50.6,m:46.9,pp:49.9,mp:50.1}, d21:{p:43.0,m:46.2}, g22:{p:44.7,m:53.5,pp:38.1,mp:26.0}, j8:{p:60.6,m:37.9,pp:56.0,mp:40.1}, d20:{p:51.7,m:44.8} },
-  { id:"hanam",          name:"하남갑",   sub:"이광재",  pph:false, oseh:false, cx:940, cy:260, rx:49, ry:36, grade:1,  note:"후보격차 -1.2%p / 비례+9.7%p",
+  { id:"hanam",          name:"하남갑",   sub:"이광재",  pph:false, oseh:false, cx:930, cy:270, rx:49, ry:36, grade:1,  note:"후보격차 -1.2%p / 비례+9.7%p",
     j9:{p:39.4,m:55.0,pp:45.5,mp:54.5}, d21:{p:39.5,m:50.7}, g22:{p:49.4,m:50.6,pp:35.7,mp:26.0}, j8:{p:50.5,m:47.9,pp:52.9,mp:47.1}, d20:{p:48.3,m:48.7} },
   { id:"dja_gap",        name:"동작갑",   sub:"김병기",  pph:false, oseh:false, cx:272, cy:350, rx:41, ry:31, grade:2,  note:"후보격차 -5.5%p / 비례+10.8%p",
     j9:{p:49.6,m:47.2,pp:43.4,mp:49.4}, d21:{p:40.9,m:46.9}, g22:{p:45.0,m:50.5,pp:36.4,mp:25.6}, j8:{p:58.1,m:40.1,pp:null,mp:null}, d20:{p:50.5,m:45.7} },
@@ -595,13 +601,13 @@ const DISTRICTS = [
     j9:{p:66.0,m:31.9,pp:66.1,mp:33.9}, d21:{p:56.6,m:32.2}, g22:{p:66.3,m:32.8,pp:50.3,mp:14.9}, j8:{p:74.4,m:24.5,pp:72.2,mp:27.8}, d20:{p:67.0,m:30.3} },
   { id:"gnm_eul",        name:"강남을",   sub:"박수민",  pph:true,  oseh:true,  cx:520, cy:402, rx:41, ry:31, grade:-1, note:"강남 텃밭",
     j9:{p:66.0,m:31.9,pp:66.1,mp:33.9}, d21:{p:56.6,m:32.2}, g22:{p:58.6,m:41.4,pp:50.3,mp:14.9}, j8:{p:74.4,m:24.5,pp:72.2,mp:27.8}, d20:{p:67.0,m:30.3} },
-  { id:"seocho_gap",     name:"서초갑",   sub:"조은희",  pph:true,  oseh:true,  cx:436, cy:280, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
+  { id:"seocho_gap",     name:"서초갑",   sub:"조은희",  pph:true,  oseh:true,  cx:436, cy:290, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
     j9:{p:66.1,m:33.9,pp:66.1,mp:33.9}, d21:{p:66.0,m:31.9}, g22:{p:65.96,m:31.92,pp:50.3,mp:14.9}, j8:{p:74.4,m:24.5,pp:72.2,mp:27.8}, d20:{p:67.0,m:30.3} },
   { id:"spg",            name:"송파갑",   sub:"박정훈",  pph:true,  oseh:true,  cx:660, cy:268, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
     j9:{p:54.8,m:46.9,pp:54.0,mp:43.0}, d21:{p:46.6,m:42.1}, g22:{p:47.38,m:52.61,pp:41.9,mp:22.1}, j8:{p:64.7,m:34.0,pp:60.9,mp:37.7}, d20:{p:56.8,m:40.2} },
-  { id:"spe",            name:"송파을",   sub:"배현진",  pph:true,  oseh:true,  cx:660, cy:340, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
+  { id:"spe",            name:"송파을",   sub:"배현진",  pph:true,  oseh:true,  cx:660, cy:402, rx:41, ry:31, grade:-1, note:"22대 국힘 현역",
     j9:{p:54.8,m:46.9,pp:54.0,mp:43.0}, d21:{p:46.6,m:42.1}, g22:{p:44.68,m:53.55,pp:38.08,mp:26.01}, j8:{p:55.95,m:40.07,pp:55.95,mp:40.07}, d20:{p:51.7,m:44.8} },
-  { id:"spb",            name:"송파병",   sub:"남인순",  pph:false, oseh:false, cx:742, cy:340, rx:41, ry:31, grade:1,  note:"후보격차 -2.1%p / 비례+19.8%p ★",
+  { id:"spb",            name:"송파병",   sub:"남인순",  pph:false, oseh:false, cx:660, cy:340, rx:41, ry:31, grade:1,  note:"후보격차 -2.1%p / 비례+19.8%p ★",
     j9:{p:54.8,m:46.9,pp:54.0,mp:43.0}, d21:{p:46.6,m:42.1}, g22:{p:48.9,m:51.0,pp:41.9,mp:22.1}, j8:{p:64.7,m:34.0,pp:60.9,mp:37.7}, d20:{p:56.8,m:40.2} },
 ];
 
@@ -705,6 +711,14 @@ export default function ElectionTab(){
   const selD=DISTRICTS.find(function(d){return d.id===sel;});
   const dd=sel?DONG_DATA[sel]:null;
 
+  function fmtPct(v){
+    if(v===undefined||v===null) return "N/A";
+    var n=Math.round(v*100)/100;
+    var s=n.toFixed(2);
+    s=s.replace(/(\.[0-9]*?)0+$/,"$1").replace(/\.$/,"");
+    return s+"%";
+  }
+
   const sortedDongs=dd&&dd.dongVotes?Object.keys(dd.dongVotes).sort(function(a,b){
     return dd.dongVotes[b].mr-dd.dongVotes[a].mr;
   }):[];
@@ -720,8 +734,8 @@ export default function ElectionTab(){
   });
 
   function pieData(p,m,kaeHyuk,joKuk){
-    const etc_total=Math.max(0,Math.round((100-p-m)*10)/10);
     const arr=[{name:"국힘",value:Math.round(p*100)/100},{name:"민주",value:Math.round(m*100)/100}];
+    const etc_total=Math.max(0,Math.round((100-p-m)*10)/10);
     if(kaeHyuk&&kaeHyuk>0.5) arr.push({name:"개혁신당",value:Math.round(kaeHyuk*100)/100});
     if(joKuk&&joKuk>0.5) arr.push({name:"조국혁신당",value:Math.round(joKuk*100)/100});
     const named=(kaeHyuk||0)+(joKuk||0);
@@ -747,6 +761,16 @@ export default function ElectionTab(){
     {label:"9회 지선 (2026.6)",   data:pieData(selD.j9.p,selD.j9.m,0,0)},
   ]:[];
 
+  // 탈환 핵심지표: 순서 20대대선,21대대선,22대총선,22대총선비례,8회지선,9회지선
+  const coreMetrics=selD?[
+    {lb:"20대 대선 (2022.3)",  pph:selD.d20.p, mj:selD.d20.m, diff:selD.d20.p-selD.d20.m, pp:null,mp:null},
+    {lb:"21대 대선 (2025.6)",  pph:selD.d21.p, mj:selD.d21.m, diff:selD.d21.p-selD.d21.m, pp:null,mp:null},
+    {lb:"22대 총선 (2024.4)",  pph:selD.g22.p, mj:selD.g22.m, diff:selD.g22.p-selD.g22.m, pp:null,mp:null},
+    {lb:"22대 총선 비례",      pph:selD.g22.pp, mj:selD.g22.mp, diff:selD.g22.pp!=null?selD.g22.pp-selD.g22.mp:null, pp:null,mp:null},
+    {lb:"8회 지선 (2022.6)",   pph:selD.j8.p, mj:selD.j8.m, diff:selD.j8.p-selD.j8.m, pp:null,mp:null},
+    {lb:"9회 지선 (2026.6)",   pph:selD.j9.p, mj:selD.j9.m, diff:selD.j9.p-selD.j9.m, pp:null,mp:null},
+  ]:[];
+
   function handleSelect(id){
     const newSel=id===sel?null:id;
     setSel(newSel);
@@ -759,29 +783,23 @@ export default function ElectionTab(){
 
   return(
     <div style={{background:T.bg,minHeight:"100vh",fontFamily:"'Apple SD Gothic Neo','Pretendard',sans-serif",color:T.text,width:"calc(100vw - 40px)",marginLeft:"calc(50% - 50vw + 20px)"}}>
-      {/* 탭 */}
       <div style={{background:T.surface,borderBottom:"1px solid "+T.border,padding:"10px 20px",display:"flex",gap:4}}>
         {[["map","🗺️ 한강벨트 분석"],["ash","📡 23ASH"]].map(function(pair){
           const k=pair[0],lb=pair[1];
-          return(
-            <button key={k} onClick={function(){setTab(k); if(k==="map") setSel(null);}}
-              style={{padding:"7px 22px",borderRadius:8,border:"none",cursor:"pointer",fontSize:13,fontWeight:tab===k?700:400,
-                background:tab===k?T.accent:"transparent",color:tab===k?"#fff":T.muted}}>{lb}</button>
-          );
+          return <button key={k} onClick={function(){setTab(k); if(k==="map") setSel(null);}}
+            style={{padding:"7px 22px",borderRadius:8,border:"none",cursor:"pointer",fontSize:13,fontWeight:tab===k?700:400,
+              background:tab===k?T.accent:"transparent",color:tab===k?"#fff":T.muted}}>{lb}</button>;
         })}
       </div>
 
       {tab==="map"&&(
         <div>
-          {/* 안내 */}
           <div style={{padding:"7px 16px",fontSize:11,color:"#64748b",background:"#fffbeb",borderBottom:"1px solid "+T.border}}>
             🔴 빨간 테두리 = 9회 지선 오세훈(국힘) 승리 지역구 &nbsp;|&nbsp; 클릭 → 하단 상세 데이터
           </div>
 
-          {/* SVG 지도 */}
-          <div style={{background:"#f8fafd",padding:"0"}}>
+          <div style={{background:"#f8fafd"}}>
             <svg viewBox="0 0 1100 520" style={{width:"100%",display:"block"}}>
-              {/* 한강 */}
               <path d="M50,215 Q150,208 255,212 Q340,216 400,210 Q440,202 490,208 Q540,215 575,200 Q610,185 660,188 Q710,205 760,218 Q810,215 870,202 Q930,185 1003,168"
                 stroke="#93c5fd" strokeWidth={13} fill="none" strokeLinecap="round" opacity={0.5}/>
               <text x={400} y={205} fill="#3b82f6" fontSize={11} textAnchor="middle" opacity={0.7}>한 강</text>
@@ -814,7 +832,7 @@ export default function ElectionTab(){
             </svg>
           </div>
 
-          {/* 하단 상세 패널 */}
+          {/* 하단 상세 */}
           {selD&&(
             <div ref={detailRef} style={{padding:"28px 32px",background:T.bg,borderTop:"3px solid "+T.accent}}>
 
@@ -861,30 +879,41 @@ export default function ElectionTab(){
                           return(
                             <div key={ri} style={{background:T.bg,borderRadius:14,padding:"20px 16px",textAlign:"center",border:"1px solid "+T.border}}>
                               <div style={{fontSize:18,fontWeight:800,color:T.text,marginBottom:12}}>{row.label}</div>
-                              <ResponsiveContainer width="100%" height={300}>
+                              <ResponsiveContainer width="100%" height={320}>
                                 <PieChart>
-                                  <Pie data={row.data} cx="50%" cy="50%" innerRadius={70} outerRadius={115}
+                                  <Pie data={row.data} cx="50%" cy="50%" innerRadius={90} outerRadius={135}
                                     startAngle={90} endAngle={-270} dataKey="value"
                                     label={function(props){
-                                      const {cx,cy,midAngle,innerRadius,outerRadius,value}=props;
-                                      if(value<3) return null;
+                                      const {cx,cy,midAngle,innerRadius,outerRadius,value,name}=props;
+                                      if(value<2) return null;
                                       const R=Math.PI/180;
-                                      const r=innerRadius+(outerRadius-innerRadius)*0.55;
+                                      const r=innerRadius+(outerRadius-innerRadius)*0.5;
                                       const x=cx+r*Math.cos(-midAngle*R);
                                       const y=cy+r*Math.sin(-midAngle*R);
-                                      return <text x={x} y={y} fill="#fff" textAnchor="middle" dominantBaseline="central" fontSize={15} fontWeight={900}>{value.toFixed(2)}%</text>;
+                                      const vs=String(Math.round(value*100)/100);
+                                      const parts=vs.split(".");
+                                      const disp=parts.length>1?parts[0]+"."+parts[1].replace(/0+$/,""):parts[0];
+                                      return <text x={x} y={y} fill="#fff" textAnchor="middle" dominantBaseline="central" fontSize={16} fontWeight={900}>{disp}%</text>;
                                     }}
                                     labelLine={false}>
                                     {row.data.map(function(entry,i){return <Cell key={i} fill={PIE_COLORS[entry.name]||"#94a3b8"}/>;  })}
                                   </Pie>
-                                  <RTooltip formatter={function(v,n){return [v.toFixed(2)+"%",n];}}/>
+                                  <RTooltip formatter={function(v,n){
+                                    const vs=String(Math.round(v*100)/100);
+                                    const parts=vs.split(".");
+                                    const disp=parts.length>1?parts[0]+"."+parts[1].replace(/0+$/,""):parts[0];
+                                    return [disp+"%",n];
+                                  }}/>
                                 </PieChart>
                               </ResponsiveContainer>
                               <div style={{display:"flex",justifyContent:"center",gap:14,flexWrap:"wrap",marginTop:10}}>
                                 {row.data.filter(function(e){return e.value>=1;}).map(function(entry,i){
+                                  const vs=String(Math.round(entry.value*100)/100);
+                                  const parts=vs.split(".");
+                                  const disp=parts.length>1?parts[0]+"."+parts[1].replace(/0+$/,""):parts[0];
                                   return(
                                     <div key={i} style={{fontSize:14,fontWeight:800,color:PIE_COLORS[entry.name]||"#94a3b8"}}>
-                                      {entry.name} {entry.value.toFixed(2)}%
+                                      {entry.name} {disp}%
                                     </div>
                                   );
                                 })}
@@ -898,20 +927,33 @@ export default function ElectionTab(){
                 })}
               </div>
 
-              {/* ② 탈환 핵심 지표 */}
+              {/* ② 탈환 핵심 지표 — 순서: 20대대선/21대대선/22대총선/비례/8회지선/9회지선 */}
               <div style={{background:T.surface,borderRadius:16,padding:32,border:"1px solid "+T.border,marginBottom:28}}>
                 <div style={{fontSize:24,fontWeight:800,marginBottom:24,color:T.text}}>🎯 탈환 핵심 지표</div>
-                <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:20}}>
-                  {[
-                    {lb:"22대 후보 격차",v:(selD.g22.p-selD.g22.m).toFixed(2)+"%p",c:(selD.g22.p-selD.g22.m)>0?"#16a34a":"#dc2626"},
-                    {lb:"22대 비례 격차",v:selD.g22.pp!=null?("+"+(selD.g22.pp-selD.g22.mp).toFixed(2)+"%p"):"N/A",c:"#16a34a"},
-                    {lb:"9회 지선 격차",v:(selD.j9.p-selD.j9.m).toFixed(2)+"%p",c:(selD.j9.p-selD.j9.m)>0?"#16a34a":"#dc2626"},
-                    {lb:"21대 대선 격차",v:(selD.d21.p-selD.d21.m).toFixed(2)+"%p",c:(selD.d21.p-selD.d21.m)>0?"#16a34a":"#dc2626"},
-                  ].map(function(m,i){
-                    return(
+                <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:20}}>
+                  {coreMetrics.map(function(m,i){
+                    if(m.diff===null) return(
                       <div key={i} style={{background:T.bg,borderRadius:14,padding:"24px 20px",border:"1px solid "+T.border,textAlign:"center"}}>
                         <div style={{fontSize:14,color:T.muted,marginBottom:10}}>{m.lb}</div>
-                        <div style={{fontSize:40,fontWeight:900,color:m.c}}>{m.v}</div>
+                        <div style={{fontSize:36,fontWeight:900,color:T.muted}}>N/A</div>
+                      </div>
+                    );
+                    const isPph=m.diff>0;
+                    const color=isPph?"#e84a4a":"#2b6cb0";
+                    const vs=String(Math.round(Math.abs(m.diff)*100)/100);
+                    const parts=vs.split(".");
+                    const disp=parts.length>1?parts[0]+"."+parts[1].replace(/0+$/,""):parts[0];
+                    const sign=isPph?"+":"-";
+                    return(
+                      <div key={i} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:14,padding:"24px 20px",border:"2px solid "+(isPph?"#fca5a5":"#93c5fd"),textAlign:"center"}}>
+                        <div style={{fontSize:14,color:T.muted,marginBottom:6}}>{m.lb}</div>
+                        <div style={{fontSize:13,color:T.muted,marginBottom:10}}>{isPph?"🔴 국힘 우세":"🔵 민주 우세"}</div>
+                        <div style={{fontSize:40,fontWeight:900,color:color}}>{sign}{disp}%p</div>
+                        <div style={{marginTop:10,display:"flex",justifyContent:"center",gap:10,fontSize:13}}>
+                          <span style={{color:"#e84a4a",fontWeight:700}}>국힘 {m.pph!=null?m.pph:""}%</span>
+                          <span style={{color:T.muted}}>vs</span>
+                          <span style={{color:"#2b6cb0",fontWeight:700}}>민주 {m.mj!=null?m.mj:""}%</span>
+                        </div>
                       </div>
                     );
                   })}
@@ -922,18 +964,18 @@ export default function ElectionTab(){
               {dd&&sortedDongs.length>0&&(
                 <div style={{background:T.surface,borderRadius:16,padding:32,border:"1px solid "+T.border,marginBottom:28}}>
                   <div style={{fontSize:24,fontWeight:800,marginBottom:24,color:T.text}}>📊 동별 득표율 (22대 총선)</div>
-                  <ResponsiveContainer width="100%" height={400}>
+                  <ResponsiveContainer width="100%" height={420}>
                     <BarChart data={dongVoteChartData} margin={{top:30,right:20,left:0,bottom:20}}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
                       <XAxis dataKey="name" tick={{fontSize:14,fill:T.muted}} interval={0}/>
                       <YAxis tick={{fontSize:13}} domain={[0,100]} tickFormatter={function(v){return v+"%";}}/>
-                      <RTooltip formatter={function(v,n){return [v.toFixed(2)+"%",n];}}/>
+                      <RTooltip formatter={function(v,n){return [v+"%",n];}}/>
                       <Legend wrapperStyle={{fontSize:15,paddingTop:10}} verticalAlign="top"/>
                       <Bar dataKey="민주" fill={T.pmi} radius={[4,4,0,0]}>
-                        <LabelList dataKey="민주" position="top" style={{fontSize:12,fill:T.pmi,fontWeight:700}} formatter={function(v){return v.toFixed(1)+"%";}}/>
+                        <LabelList dataKey="민주" position="top" style={{fontSize:12,fill:T.pmi,fontWeight:700}} formatter={function(v){return v+"%";}}/>
                       </Bar>
                       <Bar dataKey="국힘" fill={T.pph} radius={[4,4,0,0]}>
-                        <LabelList dataKey="국힘" position="top" style={{fontSize:12,fill:T.pph,fontWeight:700}} formatter={function(v){return v.toFixed(1)+"%";}}/>
+                        <LabelList dataKey="국힘" position="top" style={{fontSize:12,fill:T.pph,fontWeight:700}} formatter={function(v){return v+"%";}}/>
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
@@ -944,7 +986,7 @@ export default function ElectionTab(){
               {dd&&dongPopChartData.length>0&&(
                 <div style={{background:T.surface,borderRadius:16,padding:32,border:"1px solid "+T.border,marginBottom:28}}>
                   <div style={{fontSize:24,fontWeight:800,marginBottom:24,color:T.text}}>👥 동별 인구 (2026년 5월 기준)</div>
-                  <ResponsiveContainer width="100%" height={400}>
+                  <ResponsiveContainer width="100%" height={420}>
                     <BarChart data={dongPopChartData} margin={{top:30,right:20,left:30,bottom:20}}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
                       <XAxis dataKey="name" tick={{fontSize:14,fill:T.muted}} interval={0}/>
@@ -961,8 +1003,8 @@ export default function ElectionTab(){
               {/* ⑤ 전략 및 시사점 */}
               {INSIGHTS[selD.id]&&(
                 <div style={{background:"#fffbeb",borderRadius:16,padding:32,border:"1px solid #fde68a",marginBottom:28}}>
-                  <div style={{fontSize:24,fontWeight:800,marginBottom:18,color:"#92400e"}}>💡 전략 및 시사점</div>
-                  <div style={{fontSize:17,color:"#78350f",lineHeight:2.0,fontWeight:500}}>
+                  <div style={{fontSize:24,fontWeight:800,marginBottom:20,color:"#92400e"}}>💡 전략 및 시사점</div>
+                  <div style={{fontSize:16,color:"#78350f",lineHeight:2.0,fontWeight:500,whiteSpace:"pre-line"}}>
                     {INSIGHTS[selD.id]}
                   </div>
                 </div>
@@ -973,7 +1015,7 @@ export default function ElectionTab(){
         </div>
       )}
 
-      {/* 23ASH 탭 */}
+      {/* 23ASH */}
       {tab==="ash"&&(
         <div style={{padding:"24px 32px"}}>
           <div style={{background:T.surface,borderRadius:16,padding:"24px 16px 20px",border:"1px solid "+T.border}}>
