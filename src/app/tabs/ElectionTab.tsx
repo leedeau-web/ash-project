@@ -1025,7 +1025,7 @@ function CTip(props) {
       {selD&&(
         <div style={{textAlign:"center",padding:"24px 0 32px",background:T.bg}}>
           <button
-            onClick={function(){window.scrollTo({top:0,behavior:"smooth"});}}
+            onClick={function(){if(mapRef.current) mapRef.current.scrollIntoView({behavior:"smooth",block:"start"});}}
             style={{padding:"12px 32px",borderRadius:50,background:T.accent,color:"#fff",
               border:"none",cursor:"pointer",fontSize:14,fontWeight:700,
               boxShadow:"0 4px 16px rgba(79,99,210,0.3)",display:"inline-flex",
@@ -1062,6 +1062,7 @@ export default function ElectionTab(){
   const [sel,setSel]=useState(null);
   const [scenario,setScenario]=useState(true);
   const detailRef=useRef(null);
+  const mapRef=useRef(null);
 
   const selD=DISTRICTS.find(function(d){return d.id===sel;});
   const dd=sel?DONG_DATA[sel]:null;
@@ -1153,7 +1154,7 @@ export default function ElectionTab(){
             🔴 빨간 테두리 = 9회 지선 오세훈(국힘) 승리 지역구 &nbsp;|&nbsp; 클릭 → 하단 상세 데이터
           </div>
 
-          <div style={{background:"#f8fafd"}}>
+          <div ref={mapRef} style={{background:"#f8fafd"}}>
             <svg viewBox="0 0 1100 520" style={{width:"100%",display:"block"}}>
               <path d="M50,215 Q150,208 255,212 Q340,216 400,210 Q440,202 490,208 Q540,215 575,200 Q610,185 660,188 Q710,205 760,218 Q810,215 870,202 Q930,185 1003,168"
                 stroke="#93c5fd" strokeWidth={13} fill="none" strokeLinecap="round" opacity={0.5}/>
@@ -1424,7 +1425,7 @@ export default function ElectionTab(){
       {selD&&(
         <div style={{textAlign:"center",padding:"24px 0 32px",background:T.bg}}>
           <button
-            onClick={function(){window.scrollTo({top:0,behavior:"smooth"});}}
+            onClick={function(){if(mapRef.current) mapRef.current.scrollIntoView({behavior:"smooth",block:"start"});}}
             style={{padding:"12px 32px",borderRadius:50,background:T.accent,color:"#fff",
               border:"none",cursor:"pointer",fontSize:14,fontWeight:700,
               boxShadow:"0 4px 16px rgba(79,99,210,0.3)",display:"inline-flex",
