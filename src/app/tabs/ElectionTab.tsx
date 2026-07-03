@@ -666,7 +666,6 @@ const ELECTED_HISTORY = {
     {d:"19대",p:"새누리당",n:"길정우",c:"pph"},
     {d:"20대",p:"더불어민주당",n:"황희",c:"mj"},
     {d:"21대",p:"더불어민주당",n:"황희",c:"mj"},
-    {d:"22대",p:"더불어민주당",n:"황희",c:"mj"},
   ],
 };
 
@@ -1368,36 +1367,34 @@ export default function ElectionTab(){
                         </div>
                       </div>
 
-                      {/* 역대 국회의원 — 3열 2행 (16↔19 / 17↔20 / 18↔21 + 22) */}
-                      {ELECTED_HISTORY[selD.id]&&(function(){
-                        const hist=ELECTED_HISTORY[selD.id];
-                        const half=Math.ceil(hist.length/2);
-                        const col1=hist.slice(0,half);
-                        const col2=hist.slice(half);
-                        function Card(e){
-                          if(!e) return <div/>;
-                          const isPph=e.c==="pph";
-                          const bgC=isPph?"#fff5f5":"#eff6ff";
-                          const bdC=isPph?"#fca5a5":"#93c5fd";
-                          const nameC=isPph?"#dc2626":"#1d4ed8";
-                          const partC=isPph?"#ef4444":"#3b82f6";
-                          return(
-                            <div style={{background:bgC,borderRadius:10,padding:"10px 12px",border:"1px solid "+bdC,flex:1}}>
-                              <div style={{fontSize:11,fontWeight:700,color:"#94a3b8",marginBottom:4}}>{e.d}</div>
-                              <div style={{fontSize:17,fontWeight:900,color:nameC,marginBottom:3}}>{e.n}</div>
-                              <div style={{fontSize:10,color:partC,fontWeight:600}}>{e.p}</div>
-                            </div>
-                          );
-                        }
-                        return(
-                          <div style={{background:T.surface,borderRadius:14,padding:"14px",border:"1px solid "+T.border}}>
-                            <div style={{fontSize:13,fontWeight:800,color:T.text,marginBottom:10}}>🏛 역대 국회의원</div>
-                            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
-                              {col1.map(function(e,i){return <div key={i} style={{display:"contents"}}>{Card(e)}{Card(col2[i])}</div>;})}
-                            </div>
+                      {/* 역대 국회의원 — 3행 2열: [16,19] [17,20] [18,21] */}
+                      {ELECTED_HISTORY[selD.id]&&(
+                        <div style={{background:T.surface,borderRadius:14,padding:"14px",border:"1px solid "+T.border}}>
+                          <div style={{fontSize:13,fontWeight:800,color:T.text,marginBottom:10}}>🏛 역대 국회의원</div>
+                          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7}}>
+                            {(function(){
+                              var h=ELECTED_HISTORY[selD.id];
+                              var half=Math.ceil(h.length/2);
+                              var pairs=[];
+                              for(var i=0;i<half;i++){pairs.push([h[i],h[i+half]]);}
+                              return pairs.map(function(pair,pi){
+                                return pair.map(function(e,ei){
+                                  if(!e) return <div key={pi+"_"+ei}/>;
+                                  var isPph=e.c==="pph";
+                                  return(
+                                    <div key={e.d} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:10,
+                                      padding:"12px",border:"1px solid "+(isPph?"#fca5a5":"#93c5fd")}}>
+                                      <div style={{fontSize:11,fontWeight:700,color:"#94a3b8",marginBottom:5}}>{e.d}</div>
+                                      <div style={{fontSize:18,fontWeight:900,color:isPph?"#dc2626":"#1d4ed8",marginBottom:4}}>{e.n}</div>
+                                      <div style={{fontSize:10,color:isPph?"#ef4444":"#3b82f6",fontWeight:600}}>{e.p}</div>
+                                    </div>
+                                  );
+                                });
+                              });
+                            })()}
                           </div>
-                        );
-                      })()}
+                        </div>
+                      )}
                     </div>
 
                     {/* 동별 득표율 + 동별 인구 세로로 */}
