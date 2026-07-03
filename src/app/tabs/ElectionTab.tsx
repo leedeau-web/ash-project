@@ -1021,6 +1021,22 @@ function CTip(props) {
       {payload.filter(function(p){return p.value!=null;}).map(function(p,i){
         return <div key={i} style={{color:PC[p.dataKey]||T.muted}}>{PL[p.dataKey]||p.dataKey}: <b>{p.value}%</b></div>;
       })}
+      {/* 맨 위로 버튼 */}
+      {selD&&(
+        <div style={{textAlign:"center",padding:"24px 0 32px",background:T.bg}}>
+          <button
+            onClick={function(){window.scrollTo({top:0,behavior:"smooth"});}}
+            style={{padding:"12px 32px",borderRadius:50,background:T.accent,color:"#fff",
+              border:"none",cursor:"pointer",fontSize:14,fontWeight:700,
+              boxShadow:"0 4px 16px rgba(79,99,210,0.3)",display:"inline-flex",
+              alignItems:"center",gap:8,transition:"all .15s"}}
+            onMouseEnter={function(e){e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 6px 20px rgba(79,99,210,0.4)";}}
+            onMouseLeave={function(e){e.currentTarget.style.transform="translateY(0)";e.currentTarget.style.boxShadow="0 4px 16px rgba(79,99,210,0.3)";}}
+          >
+            ↑ 맨 위로
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -1402,6 +1418,22 @@ export default function ElectionTab(){
               })}
             </div>
           </div>
+        </div>
+      )}
+      {/* 맨 위로 버튼 */}
+      {selD&&(
+        <div style={{textAlign:"center",padding:"24px 0 32px",background:T.bg}}>
+          <button
+            onClick={function(){window.scrollTo({top:0,behavior:"smooth"});}}
+            style={{padding:"12px 32px",borderRadius:50,background:T.accent,color:"#fff",
+              border:"none",cursor:"pointer",fontSize:14,fontWeight:700,
+              boxShadow:"0 4px 16px rgba(79,99,210,0.3)",display:"inline-flex",
+              alignItems:"center",gap:8,transition:"all .15s"}}
+            onMouseEnter={function(e){e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.boxShadow="0 6px 20px rgba(79,99,210,0.4)";}}
+            onMouseLeave={function(e){e.currentTarget.style.transform="translateY(0)";e.currentTarget.style.boxShadow="0 4px 16px rgba(79,99,210,0.3)";}}
+          >
+            ↑ 맨 위로
+          </button>
         </div>
       )}
     </div>
