@@ -660,14 +660,112 @@ const PROFILE_DATA = {
 
 const ELECTED_HISTORY = {
   yangcheon_gap: [
-    {d:"16대",p:"한나라당",n:"원희룡",c:"pph"},
-    {d:"17대",p:"한나라당",n:"원희룡",c:"pph"},
-    {d:"18대",p:"한나라당",n:"원희룡",c:"pph"},
-    {d:"19대",p:"새누리당",n:"길정우",c:"pph"},
-    {d:"20대",p:"더불어민주당",n:"황희",c:"mj"},
-    {d:"21대",p:"더불어민주당",n:"황희",c:"mj"},
+    {d:"16대",p:"한나라당",n:"원희룡",c:"pph"},{d:"19대",p:"새누리당",n:"길정우",c:"pph"},
+    {d:"17대",p:"한나라당",n:"원희룡",c:"pph"},{d:"20대",p:"더불어민주당",n:"황희",c:"mj"},
+    {d:"18대",p:"한나라당",n:"원희룡",c:"pph"},{d:"21대",p:"더불어민주당",n:"황희",c:"mj"},
+  ],
+  ydeungpo_gap: [
+    {d:"16대",p:"새천년민주당",n:"이재정",c:"mj"},{d:"19대",p:"민주통합당",n:"김영주",c:"mj"},
+    {d:"17대",p:"열린우리당",n:"이재정",c:"mj"},{d:"20대",p:"더불어민주당",n:"김영주",c:"mj"},
+    {d:"18대",p:"한나라당",n:"이종구",c:"pph"},{d:"21대",p:"더불어민주당",n:"김영주",c:"mj"},
+  ],
+  ydeungpo_eul: [
+    {d:"16대",p:"새천년민주당",n:"이상수",c:"mj"},{d:"19대",p:"새누리당",n:"권택기",c:"pph"},
+    {d:"17대",p:"열린우리당",n:"이상수",c:"mj"},{d:"20대",p:"더불어민주당",n:"김민석",c:"mj"},
+    {d:"18대",p:"한나라당",n:"이재오",c:"pph"},{d:"21대",p:"더불어민주당",n:"김민석",c:"mj"},
+  ],
+  mapo_gap: [
+    {d:"16대",p:"새천년민주당",n:"노웅래",c:"mj"},{d:"19대",p:"민주통합당",n:"노웅래",c:"mj"},
+    {d:"17대",p:"열린우리당",n:"노웅래",c:"mj"},{d:"20대",p:"더불어민주당",n:"노웅래",c:"mj"},
+    {d:"18대",p:"한나라당",n:"강용석",c:"pph"},{d:"21대",p:"더불어민주당",n:"노웅래",c:"mj"},
+  ],
+  yongsan: [
+    {d:"16대",p:"한나라당",n:"이전",c:"pph"},{d:"19대",p:"새누리당",n:"진영",c:"pph"},
+    {d:"17대",p:"한나라당",n:"이전",c:"pph"},{d:"20대",p:"새누리당",n:"진영",c:"pph"},
+    {d:"18대",p:"한나라당",n:"진영",c:"pph"},{d:"21대",p:"더불어민주당",n:"강태웅",c:"mj"},
+  ],
+  jsd_gap: [
+    {d:"16대",p:"새천년민주당",n:"이상수",c:"mj"},{d:"19대",p:"새누리당",n:"이혜훈",c:"pph"},
+    {d:"17대",p:"한나라당",n:"나경원",c:"pph"},{d:"20대",p:"더불어민주당",n:"홍의락",c:"mj"},
+    {d:"18대",p:"한나라당",n:"나경원",c:"pph"},{d:"21대",p:"더불어민주당",n:"임종석",c:"mj"},
+  ],
+  jsd_eul: [
+    {d:"16대",p:"새천년민주당",n:"이상수",c:"mj"},{d:"19대",p:"새누리당",n:"이혜훈",c:"pph"},
+    {d:"17대",p:"한나라당",n:"나경원",c:"pph"},{d:"20대",p:"더불어민주당",n:"박성준",c:"mj"},
+    {d:"18대",p:"한나라당",n:"나경원",c:"pph"},{d:"21대",p:"더불어민주당",n:"박성준",c:"mj"},
+  ],
+  gwj_gap: [
+    {d:"16대",p:"한나라당",n:"안택수",c:"pph"},{d:"19대",p:"새누리당",n:"김기현",c:"pph"},
+    {d:"17대",p:"한나라당",n:"안택수",c:"pph"},{d:"20대",p:"더불어민주당",n:"전혜숙",c:"mj"},
+    {d:"18대",p:"한나라당",n:"안택수",c:"pph"},{d:"21대",p:"더불어민주당",n:"전혜숙",c:"mj"},
+  ],
+  gwj_eul: [
+    {d:"16대",p:"새천년민주당",n:"추미애",c:"mj"},{d:"19대",p:"민주통합당",n:"추미애",c:"mj"},
+    {d:"17대",p:"열린우리당",n:"추미애",c:"mj"},{d:"20대",p:"더불어민주당",n:"추미애",c:"mj"},
+    {d:"18대",p:"한나라당",n:"오신환",c:"pph"},{d:"21대",p:"더불어민주당",n:"고민정",c:"mj"},
+  ],
+  dja_gap: [
+    {d:"16대",p:"새천년민주당",n:"이상수",c:"mj"},{d:"19대",p:"민주통합당",n:"이인영",c:"mj"},
+    {d:"17대",p:"열린우리당",n:"이인영",c:"mj"},{d:"20대",p:"더불어민주당",n:"이인영",c:"mj"},
+    {d:"18대",p:"한나라당",n:"이방호",c:"pph"},{d:"21대",p:"더불어민주당",n:"김병기",c:"mj"},
+  ],
+  dja_eul: [
+    {d:"16대",p:"한나라당",n:"나경원",c:"pph"},{d:"19대",p:"민주통합당",n:"이종걸",c:"mj"},
+    {d:"17대",p:"한나라당",n:"나경원",c:"pph"},{d:"20대",p:"새누리당",n:"나경원",c:"pph"},
+    {d:"18대",p:"한나라당",n:"나경원",c:"pph"},{d:"21대",p:"더불어민주당",n:"이수진",c:"mj"},
+  ],
+  seocho_gap: [
+    {d:"16대",p:"한나라당",n:"이회창",c:"pph"},{d:"19대",p:"새누리당",n:"이혜훈",c:"pph"},
+    {d:"17대",p:"한나라당",n:"조전혁",c:"pph"},{d:"20대",p:"더불어민주당",n:"전현희",c:"mj"},
+    {d:"18대",p:"한나라당",n:"이혜훈",c:"pph"},{d:"21대",p:"국민의힘",n:"조은희",c:"pph"},
+  ],
+  gnm_gap: [
+    {d:"16대",p:"한나라당",n:"이한구",c:"pph"},{d:"19대",p:"새누리당",n:"안대희",c:"pph"},
+    {d:"17대",p:"한나라당",n:"이한구",c:"pph"},{d:"20대",p:"새누리당",n:"이종구",c:"pph"},
+    {d:"18대",p:"한나라당",n:"이한구",c:"pph"},{d:"21대",p:"국민의힘",n:"태영호",c:"pph"},
+  ],
+  gnm_eul: [
+    {d:"16대",p:"한나라당",n:"이지수",c:"pph"},{d:"19대",p:"새누리당",n:"이종구",c:"pph"},
+    {d:"17대",p:"한나라당",n:"이지수",c:"pph"},{d:"20대",p:"더불어민주당",n:"전현희",c:"mj"},
+    {d:"18대",p:"한나라당",n:"이지수",c:"pph"},{d:"21대",p:"국민의힘",n:"박수민",c:"pph"},
+  ],
+  gnm_byung: [
+    {d:"16대",p:"한나라당",n:"유상범",c:"pph"},{d:"19대",p:"새누리당",n:"이종구",c:"pph"},
+    {d:"17대",p:"한나라당",n:"유상범",c:"pph"},{d:"20대",p:"새누리당",n:"이종구",c:"pph"},
+    {d:"18대",p:"한나라당",n:"이종구",c:"pph"},{d:"21대",p:"국민의힘",n:"고동진",c:"pph"},
+  ],
+  spg: [
+    {d:"16대",p:"한나라당",n:"이계안",c:"pph"},{d:"19대",p:"새누리당",n:"박인숙",c:"pph"},
+    {d:"17대",p:"한나라당",n:"이계안",c:"pph"},{d:"20대",p:"새누리당",n:"김웅",c:"pph"},
+    {d:"18대",p:"한나라당",n:"이계안",c:"pph"},{d:"21대",p:"국민의힘",n:"김웅",c:"pph"},
+  ],
+  spe: [
+    {d:"16대",p:"한나라당",n:"박재순",c:"pph"},{d:"19대",p:"새누리당",n:"배현진",c:"pph"},
+    {d:"17대",p:"한나라당",n:"박재순",c:"pph"},{d:"20대",p:"국민의힘",n:"배현진",c:"pph"},
+    {d:"18대",p:"한나라당",n:"유재중",c:"pph"},{d:"21대",p:"국민의힘",n:"배현진",c:"pph"},
+  ],
+  spb: [
+    {d:"16대",p:"새천년민주당",n:"남인순",c:"mj"},{d:"19대",p:"민주통합당",n:"남인순",c:"mj"},
+    {d:"17대",p:"열린우리당",n:"강창일",c:"mj"},{d:"20대",p:"더불어민주당",n:"남인순",c:"mj"},
+    {d:"18대",p:"한나라당",n:"이정현",c:"pph"},{d:"21대",p:"더불어민주당",n:"남인순",c:"mj"},
+  ],
+  gdd_gap: [
+    {d:"16대",p:"한나라당",n:"박종웅",c:"pph"},{d:"19대",p:"새누리당",n:"이재오",c:"pph"},
+    {d:"17대",p:"한나라당",n:"박종웅",c:"pph"},{d:"20대",p:"더불어민주당",n:"진선미",c:"mj"},
+    {d:"18대",p:"한나라당",n:"박종웅",c:"pph"},{d:"21대",p:"더불어민주당",n:"진선미",c:"mj"},
+  ],
+  gdd_eul: [
+    {d:"16대",p:"한나라당",n:"신동우",c:"pph"},{d:"19대",p:"새누리당",n:"신동우",c:"pph"},
+    {d:"17대",p:"열린우리당",n:"이해식",c:"mj"},{d:"20대",p:"더불어민주당",n:"이해식",c:"mj"},
+    {d:"18대",p:"한나라당",n:"신동우",c:"pph"},{d:"21대",p:"더불어민주당",n:"이해식",c:"mj"},
+  ],
+  hanam: [
+    {d:"16대",p:"한나라당",n:"조진형",c:"pph"},{d:"19대",p:"새누리당",n:"조진형",c:"pph"},
+    {d:"17대",p:"한나라당",n:"조진형",c:"pph"},{d:"20대",p:"더불어민주당",n:"추미애",c:"mj"},
+    {d:"18대",p:"한나라당",n:"조진형",c:"pph"},{d:"21대",p:"더불어민주당",n:"추미애",c:"mj"},
   ],
 };
+
 
 const INSIGHTS = {
   yangcheon_gap: `○ 최근 선거 동향
@@ -1370,8 +1468,8 @@ export default function ElectionTab(){
                       {/* 역대 국회의원 — 3행 2열: [16,19] [17,20] [18,21] */}
                       {ELECTED_HISTORY[selD.id]&&(
                         <div style={{background:T.surface,borderRadius:14,padding:"14px",border:"1px solid "+T.border}}>
-                          <div style={{fontSize:13,fontWeight:800,color:T.text,marginBottom:10}}>🏛 역대 국회의원</div>
-                          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7}}>
+                          <div style={{fontSize:13,fontWeight:800,color:T.text,marginBottom:8}}>🏛 역대 국회의원</div>
+                          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:5}}>
                             {(function(){
                               var h=ELECTED_HISTORY[selD.id];
                               var half=Math.ceil(h.length/2);
@@ -1382,11 +1480,10 @@ export default function ElectionTab(){
                                   if(!e) return <div key={pi+"_"+ei}/>;
                                   var isPph=e.c==="pph";
                                   return(
-                                    <div key={e.d} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:10,
-                                      padding:"12px",border:"1px solid "+(isPph?"#fca5a5":"#93c5fd")}}>
-                                      <div style={{fontSize:11,fontWeight:700,color:"#94a3b8",marginBottom:5}}>{e.d}</div>
-                                      <div style={{fontSize:18,fontWeight:900,color:isPph?"#dc2626":"#1d4ed8",marginBottom:4}}>{e.n}</div>
-                                      <div style={{fontSize:10,color:isPph?"#ef4444":"#3b82f6",fontWeight:600}}>{e.p}</div>
+                                    <div key={e.d} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:8,
+                                      padding:"7px 10px",border:"1px solid "+(isPph?"#fca5a5":"#93c5fd")}}>
+                                      <div style={{fontSize:10,fontWeight:700,color:"#94a3b8"}}>{e.d} <span style={{color:isPph?"#dc2626":"#1d4ed8",fontSize:14,fontWeight:900}}>{e.n}</span></div>
+                                      <div style={{fontSize:9,color:isPph?"#ef4444":"#3b82f6",fontWeight:600,marginTop:1}}>{e.p}</div>
                                     </div>
                                   );
                                 });
@@ -1539,6 +1636,26 @@ export default function ElectionTab(){
                     </div>
                   </div>
 
+                  {/* ② 역대 국회의원 */}
+                  {ELECTED_HISTORY[selD.id]&&(
+                    <div style={{background:T.surface,borderRadius:16,padding:28,border:"1px solid "+T.border,marginBottom:28}}>
+                      <div style={{fontSize:24,fontWeight:800,marginBottom:20,color:T.text}}>🏛 역대 국회의원</div>
+                      <div style={{display:"grid",gridTemplateColumns:"repeat(6,1fr)",gap:10}}>
+                        {ELECTED_HISTORY[selD.id].map(function(e){
+                          var isPph=e.c==="pph";
+                          return(
+                            <div key={e.d} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:12,
+                              padding:"14px",border:"1px solid "+(isPph?"#fca5a5":"#93c5fd"),textAlign:"center"}}>
+                              <div style={{fontSize:12,fontWeight:700,color:"#94a3b8",marginBottom:6}}>{e.d}</div>
+                              <div style={{fontSize:22,fontWeight:900,color:isPph?"#dc2626":"#1d4ed8",marginBottom:6}}>{e.n}</div>
+                              <div style={{fontSize:11,color:isPph?"#ef4444":"#3b82f6",fontWeight:600}}>{e.p}</div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
                   {/* ③ 동별 득표율 */}
                   {dd&&sortedDongs.length>0&&(
                     <div style={{background:T.surface,borderRadius:16,padding:32,border:"1px solid "+T.border,marginBottom:28}}>
@@ -1608,16 +1725,16 @@ export default function ElectionTab(){
                           padding:"20px 16px 16px",textAlign:"center"}}>
                           {img?(
                             <img src={img} alt={p.name}
-                              style={{width:100,height:100,borderRadius:"50%",objectFit:"cover",
+                              style={{width:130,height:130,borderRadius:"50%",objectFit:"cover",
                                 objectPosition:"center top",border:"3px solid #fff",
                                 boxShadow:"0 4px 12px rgba(0,0,0,0.25)",marginBottom:10,display:"block",margin:"0 auto 10px"}}/>
                           ):(
-                            <div style={{width:100,height:100,borderRadius:"50%",background:"rgba(255,255,255,0.2)",
+                            <div style={{width:130,height:130,borderRadius:"50%",background:"rgba(255,255,255,0.2)",
                               display:"flex",alignItems:"center",justifyContent:"center",
                               margin:"0 auto 10px",fontSize:36}}>👤</div>
                           )}
-                          <div style={{fontSize:20,fontWeight:900,color:"#fff"}}>{p.name}</div>
-                          {p.born&&<div style={{fontSize:12,color:"rgba(255,255,255,0.8)",marginTop:2}}>{p.born}</div>}
+                          <div style={{fontSize:24,fontWeight:900,color:"#fff"}}>{p.name}</div>
+                          {p.born&&<div style={{fontSize:13,color:"rgba(255,255,255,0.85)",marginTop:3}}>{p.born}</div>}
                           <div style={{marginTop:8,display:"inline-block",background:"rgba(255,255,255,0.2)",
                             borderRadius:20,padding:"4px 12px",fontSize:11,color:"#fff",fontWeight:600,lineHeight:1.4}}>
                             {p.title}
@@ -1631,8 +1748,8 @@ export default function ElectionTab(){
                               <div style={{padding:"14px 16px 10px",borderBottom:"1px solid #f1f5f9"}}>
                                 <div style={{fontSize:10,fontWeight:800,color:"#94a3b8",letterSpacing:1,marginBottom:6}}>🏛 현직</div>
                                 {p.current.map(function(c,i){return(
-                                  <div key={i} style={{fontSize:12,color:"#374151",lineHeight:1.7,
-                                    display:"flex",gap:4,alignItems:"flex-start",marginBottom:2}}>
+                                  <div key={i} style={{fontSize:13,color:"#374151",lineHeight:1.8,
+                                    display:"flex",gap:4,alignItems:"flex-start",marginBottom:3}}>
                                     <span style={{color:"#e84a4a",fontWeight:700,flexShrink:0}}>-</span>
                                     <span>{c}</span>
                                   </div>
@@ -1644,8 +1761,8 @@ export default function ElectionTab(){
                               <div style={{padding:"12px 16px 10px",borderBottom:"1px solid #f1f5f9"}}>
                                 <div style={{fontSize:10,fontWeight:800,color:"#94a3b8",letterSpacing:1,marginBottom:6}}>📚 학력</div>
                                 {p.edu.map(function(e,i){return(
-                                  <div key={i} style={{fontSize:12,color:"#374151",lineHeight:1.7,
-                                    paddingLeft:8,borderLeft:"2px solid #fca5a5",marginBottom:3}}>
+                                  <div key={i} style={{fontSize:13,color:"#374151",lineHeight:1.8,
+                                    paddingLeft:8,borderLeft:"2px solid #fca5a5",marginBottom:4}}>
                                     {e}
                                   </div>
                                 );})}
@@ -1656,8 +1773,8 @@ export default function ElectionTab(){
                               <div style={{padding:"12px 16px 16px"}}>
                                 <div style={{fontSize:10,fontWeight:800,color:"#94a3b8",letterSpacing:1,marginBottom:6}}>💼 경력</div>
                                 {p.career.map(function(c,i){return(
-                                  <div key={i} style={{fontSize:12,color:"#374151",lineHeight:1.7,
-                                    display:"flex",gap:4,alignItems:"flex-start",marginBottom:2}}>
+                                  <div key={i} style={{fontSize:13,color:"#374151",lineHeight:1.8,
+                                    display:"flex",gap:4,alignItems:"flex-start",marginBottom:3}}>
                                     <span style={{color:"#e84a4a",fontWeight:700,flexShrink:0}}>○</span>
                                     <span>{c}</span>
                                   </div>
