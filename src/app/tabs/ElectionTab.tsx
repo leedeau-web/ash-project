@@ -658,6 +658,18 @@ const PROFILE_DATA = {
   hanam: {name:"이용",born:"1978년생",title:"하남갑 당협위원장",current:["現 하남갑 당협위원장"],edu:["전북 완산고", "초당대 사회체육학과 학사", "연세대 교육대학원 체육교육과 석사", "한국체육대 체육학 박사"],career:["前 제21대 국회의원(비례)", "前 국민의힘 약자와의동행위원장·원내부대표", "前 윤석열 대통령 당선인 수행팀장", "前 봅슬레이스켈레톤 국가대표팀 총감독", "前 나가노·밴쿠버 동계올림픽 남자 루지 국가대표"]},
 };
 
+const ELECTED_HISTORY = {
+  yangcheon_gap: [
+    {d:"16대",p:"한나라당",n:"원희룡",c:"pph"},
+    {d:"17대",p:"한나라당",n:"원희룡",c:"pph"},
+    {d:"18대",p:"한나라당",n:"원희룡",c:"pph"},
+    {d:"19대",p:"새누리당",n:"길정우",c:"pph"},
+    {d:"20대",p:"더불어민주당",n:"황희",c:"mj"},
+    {d:"21대",p:"더불어민주당",n:"황희",c:"mj"},
+    {d:"22대",p:"더불어민주당",n:"황희",c:"mj"},
+  ],
+};
+
 const INSIGHTS = {
   yangcheon_gap: `○ 최근 선거 동향
 - 20대 대선 +3.7%p 신승, 8회 지선 +19.1%p 대승
@@ -1305,13 +1317,13 @@ export default function ElectionTab(){
                               </PieChart>
                             </ResponsiveContainer>
                             {/* 전체 정당 수치 */}
-                            <div style={{marginTop:6,display:"flex",flexDirection:"column",gap:2}}>
+                            <div style={{marginTop:6,display:"flex",flexDirection:"column",gap:1}}>
                               {row.data.filter(function(e){return e.value>=1;}).map(function(entry,i){
                                 return(
                                   <div key={i} style={{fontSize:10,fontWeight:700,color:PIE_COLORS[entry.name]||"#94a3b8",
-                                    display:"flex",justifyContent:"space-between",padding:"0 2px"}}>
-                                    <span>{entry.name}</span>
-                                    <span>{fmt(entry.value)}</span>
+                                    display:"flex",justifyContent:"space-between",gap:4,padding:"0 4px"}}>
+                                    <span style={{flexShrink:0}}>{entry.name}</span>
+                                    <span style={{flexShrink:0}}>{fmt(entry.value)}</span>
                                   </div>
                                 );
                               })}
@@ -1351,6 +1363,26 @@ export default function ElectionTab(){
                           );
                         })}
                       </div>
+
+                    {/* 역대 당선자 */}
+                    {ELECTED_HISTORY[selD.id]&&(
+                      <div style={{background:T.bg,borderRadius:10,padding:"12px 14px",border:"1px solid "+T.border,marginTop:12}}>
+                        <div style={{fontSize:12,fontWeight:800,color:T.muted,marginBottom:8,letterSpacing:1}}>📋 역대 국회의원</div>
+                        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"3px 8px"}}>
+                          {ELECTED_HISTORY[selD.id].map(function(e,i){
+                            const c=e.c==="pph"?"#e84a4a":"#2b6cb0";
+                            return(
+                              <div key={i} style={{display:"flex",gap:4,alignItems:"center",padding:"3px 0",
+                                borderBottom:"1px solid "+T.border}}>
+                                <span style={{fontSize:10,fontWeight:800,color:T.muted,flexShrink:0,width:24}}>{e.d}</span>
+                                <span style={{fontSize:10,fontWeight:700,color:c,flexShrink:0}}>{e.n}</span>
+                                <span style={{fontSize:9,color:T.muted,marginLeft:"auto"}}>{e.p}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
                     </div>
 
                     {/* 동별 득표율 + 동별 인구 세로로 */}
