@@ -1284,32 +1284,37 @@ export default function ElectionTab(){
               {/* ①~④: 한눈에 보기 / 자세히 보기 */}
               {viewMode==="compact"?(
                 /* ═══ 한눈에 보기 모드 ═══ */
-                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginBottom:24}}>
+                <div style={{display:"flex",flexDirection:"column",gap:16,marginBottom:24}}>
 
-                  {/* 최근 선거결과 — 3×2 원형 그래프 압축 */}
-                  <div style={{background:T.surface,borderRadius:14,padding:"16px 14px",border:"1px solid "+T.border,gridColumn:"1/3"}}>
-                    <div style={{fontSize:15,fontWeight:800,marginBottom:14,color:T.text}}>📊 최근 선거결과</div>
+                  {/* 1행: 최근 선거결과 — 6개 파이차트 + 아래 전체 수치 */}
+                  <div style={{background:T.surface,borderRadius:14,padding:"16px 14px",border:"1px solid "+T.border}}>
+                    <div style={{fontSize:15,fontWeight:800,marginBottom:12,color:T.text}}>📊 최근 선거결과</div>
                     <div style={{display:"grid",gridTemplateColumns:"repeat(6,1fr)",gap:8}}>
                       {elecRows.map(function(row,ri){
                         if(!row) return null;
-                        const pph=row.data.find(function(d){return d.name==="국힘";})||{value:0};
-                        const mj=row.data.find(function(d){return d.name==="민주";})||{value:0};
-                        const winner=pph.value>mj.value?"국힘":"민주";
-                        const winColor=winner==="국힘"?T.pph:T.pmi;
+                        function fmt(v){if(v===undefined||v===null) return null; var s=String(Math.round(v*100)/100); var p=s.split("."); return(p.length>1?p[0]+"."+p[1].replace(/0+$/,""):p[0])+"%";}
                         return(
                           <div key={ri} style={{textAlign:"center"}}>
-                            <div style={{fontSize:11,fontWeight:700,color:T.muted,marginBottom:6}}>{row.label}</div>
-                            <ResponsiveContainer width="100%" height={120}>
+                            <div style={{fontSize:10,fontWeight:700,color:T.muted,marginBottom:4}}>{row.label}</div>
+                            <ResponsiveContainer width="100%" height={100}>
                               <PieChart>
-                                <Pie data={row.data} cx="50%" cy="50%" innerRadius={0} outerRadius={50}
+                                <Pie data={row.data} cx="50%" cy="50%" innerRadius={0} outerRadius={44}
                                   startAngle={90} endAngle={-270} dataKey="value" labelLine={false}>
                                   {row.data.map(function(entry,i){return <Cell key={i} fill={PIE_COLORS[entry.name]||"#94a3b8"}/>;  })}
                                 </Pie>
                               </PieChart>
                             </ResponsiveContainer>
-                            <div style={{fontSize:12,fontWeight:900,color:winColor}}>{winner}</div>
-                            <div style={{fontSize:11,color:winColor,fontWeight:700}}>
-                              {(function(){var v=winner==="국힘"?pph.value:mj.value; var s=String(Math.round(v*100)/100); var p=s.split("."); return(p.length>1?p[0]+"."+p[1].replace(/0+$/,""):p[0])+"%";})()} 
+                            {/* 전체 정당 수치 */}
+                            <div style={{marginTop:6,display:"flex",flexDirection:"column",gap:2}}>
+                              {row.data.filter(function(e){return e.value>=1;}).map(function(entry,i){
+                                return(
+                                  <div key={i} style={{fontSize:10,fontWeight:700,color:PIE_COLORS[entry.name]||"#94a3b8",
+                                    display:"flex",justifyContent:"space-between",padding:"0 2px"}}>
+                                    <span>{entry.name}</span>
+                                    <span>{fmt(entry.value)}</span>
+                                  </div>
+                                );
+                              })}
                             </div>
                           </div>
                         );
@@ -1317,73 +1322,78 @@ export default function ElectionTab(){
                     </div>
                   </div>
 
-                  {/* 탈환 핵심지표 — 6개 카드 압축 */}
-                  <div style={{background:T.surface,borderRadius:14,padding:"16px 14px",border:"1px solid "+T.border}}>
-                    <div style={{fontSize:15,fontWeight:800,marginBottom:12,color:T.text}}>🎯 탈환 핵심 지표</div>
-                    <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8}}>
-                      {coreMetrics.map(function(m,i){
-                        if(m.diff===null) return(
-                          <div key={i} style={{background:T.bg,borderRadius:10,padding:"10px 12px",border:"1px solid "+T.border,textAlign:"center"}}>
-                            <div style={{fontSize:10,color:T.muted,marginBottom:4}}>{m.lb}</div>
-                            <div style={{fontSize:20,fontWeight:900,color:T.muted}}>N/A</div>
-                          </div>
-                        );
-                        const isPph=m.diff>0;
-                        const color=isPph?"#e84a4a":"#2b6cb0";
-                        const vs=String(Math.round(Math.abs(m.diff)*100)/100);
-                        const parts=vs.split(".");
-                        const disp=parts.length>1?parts[0]+"."+parts[1].replace(/0+$/,""):parts[0];
-                        return(
-                          <div key={i} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:10,padding:"10px 12px",
-                            border:"1px solid "+(isPph?"#fca5a5":"#93c5fd"),textAlign:"center"}}>
-                            <div style={{fontSize:10,color:T.muted,marginBottom:2}}>{m.lb}</div>
-                            <div style={{fontSize:10,color:color,marginBottom:4}}>{isPph?"🔴 국힘":"🔵 민주"}</div>
-                            <div style={{fontSize:22,fontWeight:900,color:color}}>{isPph?"+":"-"}{disp}%p</div>
-                          </div>
-                        );
-                      })}
+                  {/* 2행: 탈환핵심지표 | 동별득표율+동별인구 */}
+                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,alignItems:"start"}}>
+
+                    {/* 탈환 핵심지표 */}
+                    <div style={{background:T.surface,borderRadius:14,padding:"16px 14px",border:"1px solid "+T.border}}>
+                      <div style={{fontSize:15,fontWeight:800,marginBottom:12,color:T.text}}>🎯 탈환 핵심 지표</div>
+                      <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8}}>
+                        {coreMetrics.map(function(m,i){
+                          if(m.diff===null) return(
+                            <div key={i} style={{background:T.bg,borderRadius:10,padding:"10px 12px",border:"1px solid "+T.border,textAlign:"center"}}>
+                              <div style={{fontSize:10,color:T.muted,marginBottom:4}}>{m.lb}</div>
+                              <div style={{fontSize:18,fontWeight:900,color:T.muted}}>N/A</div>
+                            </div>
+                          );
+                          const isPph=m.diff>0;
+                          const color=isPph?"#e84a4a":"#2b6cb0";
+                          const vs=String(Math.round(Math.abs(m.diff)*100)/100);
+                          const parts=vs.split(".");
+                          const disp=parts.length>1?parts[0]+"."+parts[1].replace(/0+$/,""):parts[0];
+                          return(
+                            <div key={i} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:10,padding:"10px 12px",
+                              border:"1px solid "+(isPph?"#fca5a5":"#93c5fd"),textAlign:"center"}}>
+                              <div style={{fontSize:10,color:T.muted,marginBottom:2}}>{m.lb}</div>
+                              <div style={{fontSize:10,color:color,marginBottom:3}}>{isPph?"🔴 국힘":"🔵 민주"}</div>
+                              <div style={{fontSize:20,fontWeight:900,color:color}}>{isPph?"+":"-"}{disp}%p</div>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
+
+                    {/* 동별 득표율 + 동별 인구 세로로 */}
+                    <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                      {dd&&sortedDongs.length>0&&(
+                        <div style={{background:T.surface,borderRadius:14,padding:"16px 14px",border:"1px solid "+T.border}}>
+                          <div style={{fontSize:15,fontWeight:800,marginBottom:8,color:T.text}}>📊 동별 득표율 (22대)</div>
+                          <ResponsiveContainer width="100%" height={220}>
+                            <BarChart data={dongVoteChartData} margin={{top:18,right:8,left:-16,bottom:14}}>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
+                              <XAxis dataKey="name" tick={{fontSize:8,fill:T.muted}} interval={0}/>
+                              <YAxis tick={{fontSize:8}} domain={[0,100]} tickFormatter={function(v){return v+"%";}}/>
+                              <RTooltip formatter={function(v,n){return [v+"%",n];}}/>
+                              <Legend wrapperStyle={{fontSize:9}} verticalAlign="top"/>
+                              <Bar dataKey="민주" fill={T.pmi} radius={[2,2,0,0]}>
+                                <LabelList dataKey="민주" position="top" style={{fontSize:7,fill:T.pmi,fontWeight:700}} formatter={function(v){return v+"%";}}/>
+                              </Bar>
+                              <Bar dataKey="국힘" fill={T.pph} radius={[2,2,0,0]}>
+                                <LabelList dataKey="국힘" position="top" style={{fontSize:7,fill:T.pph,fontWeight:700}} formatter={function(v){return v+"%";}}/>
+                              </Bar>
+                            </BarChart>
+                          </ResponsiveContainer>
+                        </div>
+                      )}
+                      {dd&&dongPopChartData.length>0&&(
+                        <div style={{background:T.surface,borderRadius:14,padding:"16px 14px",border:"1px solid "+T.border}}>
+                          <div style={{fontSize:15,fontWeight:800,marginBottom:8,color:T.text}}>👥 동별 인구 (2026.5)</div>
+                          <ResponsiveContainer width="100%" height={220}>
+                            <BarChart data={dongPopChartData} margin={{top:18,right:8,left:16,bottom:14}}>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
+                              <XAxis dataKey="name" tick={{fontSize:8,fill:T.muted}} interval={0}/>
+                              <YAxis tick={{fontSize:8}} tickFormatter={function(v){return (v/10000).toFixed(0)+"만";}}/>
+                              <RTooltip formatter={function(v){return [v.toLocaleString()+"명","인구"];}}/>
+                              <Bar dataKey="인구" fill="#6366f1" radius={[2,2,0,0]}>
+                                <LabelList dataKey="인구" position="top" style={{fontSize:7,fill:"#6366f1",fontWeight:700}} formatter={function(v){return (v/10000).toFixed(1)+"만";}}/>
+                              </Bar>
+                            </BarChart>
+                          </ResponsiveContainer>
+                        </div>
+                      )}
+                    </div>
+
                   </div>
-
-                  {/* 동별 득표율 압축 */}
-                  {dd&&sortedDongs.length>0&&(
-                    <div style={{background:T.surface,borderRadius:14,padding:"16px 14px",border:"1px solid "+T.border}}>
-                      <div style={{fontSize:15,fontWeight:800,marginBottom:10,color:T.text}}>📊 동별 득표율 (22대)</div>
-                      <ResponsiveContainer width="100%" height={200}>
-                        <BarChart data={dongVoteChartData} margin={{top:20,right:8,left:-16,bottom:16}}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
-                          <XAxis dataKey="name" tick={{fontSize:9,fill:T.muted}} interval={0}/>
-                          <YAxis tick={{fontSize:9}} domain={[0,100]} tickFormatter={function(v){return v+"%";}}/>
-                          <RTooltip formatter={function(v,n){return [v+"%",n];}}/>
-                          <Legend wrapperStyle={{fontSize:10}} verticalAlign="top"/>
-                          <Bar dataKey="민주" fill={T.pmi} radius={[3,3,0,0]}>
-                            <LabelList dataKey="민주" position="top" style={{fontSize:8,fill:T.pmi,fontWeight:700}} formatter={function(v){return v+"%";}}/>
-                          </Bar>
-                          <Bar dataKey="국힘" fill={T.pph} radius={[3,3,0,0]}>
-                            <LabelList dataKey="국힘" position="top" style={{fontSize:8,fill:T.pph,fontWeight:700}} formatter={function(v){return v+"%";}}/>
-                          </Bar>
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  )}
-
-                  {/* 동별 인구 압축 */}
-                  {dd&&dongPopChartData.length>0&&(
-                    <div style={{background:T.surface,borderRadius:14,padding:"16px 14px",border:"1px solid "+T.border}}>
-                      <div style={{fontSize:15,fontWeight:800,marginBottom:10,color:T.text}}>👥 동별 인구 (2026.5)</div>
-                      <ResponsiveContainer width="100%" height={200}>
-                        <BarChart data={dongPopChartData} margin={{top:20,right:8,left:16,bottom:16}}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
-                          <XAxis dataKey="name" tick={{fontSize:9,fill:T.muted}} interval={0}/>
-                          <YAxis tick={{fontSize:9}} tickFormatter={function(v){return (v/10000).toFixed(0)+"만";}}/>
-                          <RTooltip formatter={function(v){return [v.toLocaleString()+"명","인구"];}}/>
-                          <Bar dataKey="인구" fill="#6366f1" radius={[3,3,0,0]}>
-                            <LabelList dataKey="인구" position="top" style={{fontSize:8,fill:"#6366f1",fontWeight:700}} formatter={function(v){return (v/10000).toFixed(1)+"만";}}/>
-                          </Bar>
-                        </BarChart>
-                      </ResponsiveContainer>
-                    </div>
-                  )}
                 </div>
               ):(
                 /* ═══ 자세히 보기 모드 ═══ */
