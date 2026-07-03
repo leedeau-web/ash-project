@@ -1470,25 +1470,16 @@ export default function ElectionTab(){
                         <div style={{background:T.surface,borderRadius:14,padding:"14px",border:"1px solid "+T.border}}>
                           <div style={{fontSize:13,fontWeight:800,color:T.text,marginBottom:8}}>🏛 역대 국회의원</div>
                           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:5}}>
-                            {(function(){
-                              var h=ELECTED_HISTORY[selD.id];
-                              var half=Math.ceil(h.length/2);
-                              var pairs=[];
-                              for(var i=0;i<half;i++){pairs.push([h[i],h[i+half]]);}
-                              return pairs.map(function(pair,pi){
-                                return pair.map(function(e,ei){
-                                  if(!e) return <div key={pi+"_"+ei}/>;
-                                  var isPph=e.c==="pph";
-                                  return(
-                                    <div key={e.d} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:8,
-                                      padding:"7px 10px",border:"1px solid "+(isPph?"#fca5a5":"#93c5fd")}}>
-                                      <div style={{fontSize:10,fontWeight:700,color:"#94a3b8"}}>{e.d} <span style={{color:isPph?"#dc2626":"#1d4ed8",fontSize:14,fontWeight:900}}>{e.n}</span></div>
-                                      <div style={{fontSize:9,color:isPph?"#ef4444":"#3b82f6",fontWeight:600,marginTop:1}}>{e.p}</div>
-                                    </div>
-                                  );
-                                });
-                              });
-                            })()}
+                            {ELECTED_HISTORY[selD.id].map(function(e){
+                              var isPph=e.c==="pph";
+                              return(
+                                <div key={e.d} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:8,
+                                  padding:"7px 10px",border:"1px solid "+(isPph?"#fca5a5":"#93c5fd")}}>
+                                  <div style={{fontSize:10,fontWeight:700,color:"#94a3b8"}}>{e.d} <span style={{color:isPph?"#dc2626":"#1d4ed8",fontSize:14,fontWeight:900}}>{e.n}</span></div>
+                                  <div style={{fontSize:9,color:isPph?"#ef4444":"#3b82f6",fontWeight:600,marginTop:1}}>{e.p}</div>
+                                </div>
+                              );
+                            })}
                           </div>
                         </div>
                       )}
@@ -1640,15 +1631,15 @@ export default function ElectionTab(){
                   {ELECTED_HISTORY[selD.id]&&(
                     <div style={{background:T.surface,borderRadius:16,padding:28,border:"1px solid "+T.border,marginBottom:28}}>
                       <div style={{fontSize:24,fontWeight:800,marginBottom:20,color:T.text}}>🏛 역대 국회의원</div>
-                      <div style={{display:"grid",gridTemplateColumns:"repeat(6,1fr)",gap:10}}>
+                      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
                         {ELECTED_HISTORY[selD.id].map(function(e){
                           var isPph=e.c==="pph";
                           return(
                             <div key={e.d} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:12,
-                              padding:"14px",border:"1px solid "+(isPph?"#fca5a5":"#93c5fd"),textAlign:"center"}}>
+                              padding:"16px",border:"1px solid "+(isPph?"#fca5a5":"#93c5fd")}}>
                               <div style={{fontSize:12,fontWeight:700,color:"#94a3b8",marginBottom:6}}>{e.d}</div>
                               <div style={{fontSize:22,fontWeight:900,color:isPph?"#dc2626":"#1d4ed8",marginBottom:6}}>{e.n}</div>
-                              <div style={{fontSize:11,color:isPph?"#ef4444":"#3b82f6",fontWeight:600}}>{e.p}</div>
+                              <div style={{fontSize:12,color:isPph?"#ef4444":"#3b82f6",fontWeight:600}}>{e.p}</div>
                             </div>
                           );
                         })}
