@@ -1335,7 +1335,7 @@ export default function ElectionTab(){
                   </div>
 
                   {/* 2행: 탈환핵심지표 | 동별득표율+동별인구 */}
-                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,alignItems:"start"}}>
+                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,alignItems:"stretch"}}>
 
                     {/* 탈환 핵심지표 */}
                     <div style={{background:T.surface,borderRadius:14,padding:"16px 14px",border:"1px solid "+T.border}}>
@@ -1366,21 +1366,21 @@ export default function ElectionTab(){
 
                     {/* 역대 당선자 */}
                     {ELECTED_HISTORY[selD.id]&&(
-                      <div style={{background:"linear-gradient(135deg,#1e293b 0%,#0f172a 100%)",borderRadius:12,padding:"14px 16px",marginTop:12}}>
-                        <div style={{fontSize:13,fontWeight:800,color:"#94a3b8",marginBottom:10,letterSpacing:1}}>🏛 역대 국회의원</div>
-                        <div style={{display:"flex",flexDirection:"column",gap:5}}>
+                      <div style={{background:T.surface,borderRadius:12,padding:"14px 16px",marginTop:12,border:"1px solid "+T.border}}>
+                        <div style={{fontSize:13,fontWeight:800,color:T.text,marginBottom:10}}>🏛 역대 국회의원</div>
+                        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
                           {ELECTED_HISTORY[selD.id].map(function(e,i){
                             const isPph=e.c==="pph";
-                            const bgC=isPph?"rgba(239,68,68,0.15)":"rgba(59,130,246,0.15)";
-                            const bdC=isPph?"rgba(239,68,68,0.3)":"rgba(59,130,246,0.3)";
-                            const textC=isPph?"#fca5a5":"#93c5fd";
-                            const nameC=isPph?"#ef4444":"#3b82f6";
+                            const bgC=isPph?"#fff5f5":"#eff6ff";
+                            const bdC=isPph?"#fca5a5":"#93c5fd";
+                            const nameC=isPph?"#dc2626":"#1d4ed8";
+                            const partC=isPph?"#ef4444":"#3b82f6";
                             return(
-                              <div key={i} style={{display:"flex",alignItems:"center",gap:8,
-                                background:bgC,borderRadius:8,padding:"6px 10px",border:"1px solid "+bdC}}>
-                                <span style={{fontSize:11,fontWeight:900,color:"#64748b",flexShrink:0,width:28}}>{e.d}</span>
-                                <span style={{fontSize:13,fontWeight:900,color:nameC,flexShrink:0}}>{e.n}</span>
-                                <span style={{fontSize:10,color:textC,marginLeft:2}}>{e.p}</span>
+                              <div key={i} style={{background:bgC,borderRadius:8,padding:"8px 10px",
+                                border:"1px solid "+bdC}}>
+                                <div style={{fontSize:10,fontWeight:700,color:"#94a3b8",marginBottom:3}}>{e.d}</div>
+                                <div style={{fontSize:15,fontWeight:900,color:nameC,marginBottom:2}}>{e.n}</div>
+                                <div style={{fontSize:10,color:partC,fontWeight:600}}>{e.p}</div>
                               </div>
                             );
                           })}
