@@ -1334,59 +1334,70 @@ export default function ElectionTab(){
                     </div>
                   </div>
 
-                  {/* 2행: 탈환핵심지표 | 동별득표율+동별인구 */}
-                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,alignItems:"stretch"}}>
+                  {/* 2행: 탈환핵심지표+역대당선자 | 동별득표율+동별인구 */}
+                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
 
-                    {/* 탈환 핵심지표 */}
-                    <div style={{background:T.surface,borderRadius:14,padding:"16px 14px",border:"1px solid "+T.border}}>
-                      <div style={{fontSize:15,fontWeight:800,marginBottom:12,color:T.text}}>🎯 탈환 핵심 지표</div>
-                      <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8}}>
-                        {coreMetrics.map(function(m,i){
-                          if(m.diff===null) return(
-                            <div key={i} style={{background:T.bg,borderRadius:10,padding:"10px 12px",border:"1px solid "+T.border,textAlign:"center"}}>
-                              <div style={{fontSize:10,color:T.muted,marginBottom:4}}>{m.lb}</div>
-                              <div style={{fontSize:18,fontWeight:900,color:T.muted}}>N/A</div>
-                            </div>
-                          );
-                          const isPph=m.diff>0;
-                          const color=isPph?"#e84a4a":"#2b6cb0";
-                          const vs=String(Math.round(Math.abs(m.diff)*100)/100);
-                          const parts=vs.split(".");
-                          const disp=parts.length>1?parts[0]+"."+parts[1].replace(/0+$/,""):parts[0];
-                          return(
-                            <div key={i} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:10,padding:"10px 12px",
-                              border:"1px solid "+(isPph?"#fca5a5":"#93c5fd"),textAlign:"center"}}>
-                              <div style={{fontSize:10,color:T.muted,marginBottom:2}}>{m.lb}</div>
-                              <div style={{fontSize:10,color:color,marginBottom:3}}>{isPph?"🔴 국힘":"🔵 민주"}</div>
-                              <div style={{fontSize:20,fontWeight:900,color:color}}>{isPph?"+":"-"}{disp}%p</div>
-                            </div>
-                          );
-                        })}
-                      </div>
+                    {/* 좌: 탈환핵심지표 + 역대당선자 */}
+                    <div style={{display:"flex",flexDirection:"column",gap:12}}>
 
-                    {/* 역대 당선자 */}
-                    {ELECTED_HISTORY[selD.id]&&(
-                      <div style={{background:T.surface,borderRadius:12,padding:"14px 16px",marginTop:12,border:"1px solid "+T.border}}>
-                        <div style={{fontSize:13,fontWeight:800,color:T.text,marginBottom:10}}>🏛 역대 국회의원</div>
-                        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
-                          {ELECTED_HISTORY[selD.id].map(function(e,i){
-                            const isPph=e.c==="pph";
-                            const bgC=isPph?"#fff5f5":"#eff6ff";
-                            const bdC=isPph?"#fca5a5":"#93c5fd";
-                            const nameC=isPph?"#dc2626":"#1d4ed8";
-                            const partC=isPph?"#ef4444":"#3b82f6";
+                      {/* 탈환 핵심지표 */}
+                      <div style={{background:T.surface,borderRadius:14,padding:"16px 14px",border:"1px solid "+T.border}}>
+                        <div style={{fontSize:15,fontWeight:800,marginBottom:12,color:T.text}}>🎯 탈환 핵심 지표</div>
+                        <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8}}>
+                          {coreMetrics.map(function(m,i){
+                            if(m.diff===null) return(
+                              <div key={i} style={{background:T.bg,borderRadius:10,padding:"10px 12px",border:"1px solid "+T.border,textAlign:"center"}}>
+                                <div style={{fontSize:10,color:T.muted,marginBottom:4}}>{m.lb}</div>
+                                <div style={{fontSize:18,fontWeight:900,color:T.muted}}>N/A</div>
+                              </div>
+                            );
+                            const isPph=m.diff>0;
+                            const color=isPph?"#e84a4a":"#2b6cb0";
+                            const vs=String(Math.round(Math.abs(m.diff)*100)/100);
+                            const parts=vs.split(".");
+                            const disp=parts.length>1?parts[0]+"."+parts[1].replace(/0+$/,""):parts[0];
                             return(
-                              <div key={i} style={{background:bgC,borderRadius:8,padding:"8px 10px",
-                                border:"1px solid "+bdC}}>
-                                <div style={{fontSize:10,fontWeight:700,color:"#94a3b8",marginBottom:3}}>{e.d}</div>
-                                <div style={{fontSize:15,fontWeight:900,color:nameC,marginBottom:2}}>{e.n}</div>
-                                <div style={{fontSize:10,color:partC,fontWeight:600}}>{e.p}</div>
+                              <div key={i} style={{background:isPph?"#fff5f5":"#eff6ff",borderRadius:10,padding:"10px 12px",
+                                border:"1px solid "+(isPph?"#fca5a5":"#93c5fd"),textAlign:"center"}}>
+                                <div style={{fontSize:10,color:T.muted,marginBottom:2}}>{m.lb}</div>
+                                <div style={{fontSize:10,color:color,marginBottom:3}}>{isPph?"🔴 국힘":"🔵 민주"}</div>
+                                <div style={{fontSize:20,fontWeight:900,color:color}}>{isPph?"+":"-"}{disp}%p</div>
                               </div>
                             );
                           })}
                         </div>
                       </div>
-                    )}
+
+                      {/* 역대 국회의원 — 3열 2행 (16↔19 / 17↔20 / 18↔21 + 22) */}
+                      {ELECTED_HISTORY[selD.id]&&(function(){
+                        const hist=ELECTED_HISTORY[selD.id];
+                        const half=Math.ceil(hist.length/2);
+                        const col1=hist.slice(0,half);
+                        const col2=hist.slice(half);
+                        function Card(e){
+                          if(!e) return <div/>;
+                          const isPph=e.c==="pph";
+                          const bgC=isPph?"#fff5f5":"#eff6ff";
+                          const bdC=isPph?"#fca5a5":"#93c5fd";
+                          const nameC=isPph?"#dc2626":"#1d4ed8";
+                          const partC=isPph?"#ef4444":"#3b82f6";
+                          return(
+                            <div style={{background:bgC,borderRadius:10,padding:"10px 12px",border:"1px solid "+bdC,flex:1}}>
+                              <div style={{fontSize:11,fontWeight:700,color:"#94a3b8",marginBottom:4}}>{e.d}</div>
+                              <div style={{fontSize:17,fontWeight:900,color:nameC,marginBottom:3}}>{e.n}</div>
+                              <div style={{fontSize:10,color:partC,fontWeight:600}}>{e.p}</div>
+                            </div>
+                          );
+                        }
+                        return(
+                          <div style={{background:T.surface,borderRadius:14,padding:"14px",border:"1px solid "+T.border}}>
+                            <div style={{fontSize:13,fontWeight:800,color:T.text,marginBottom:10}}>🏛 역대 국회의원</div>
+                            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
+                              {col1.map(function(e,i){return <div key={i} style={{display:"contents"}}>{Card(e)}{Card(col2[i])}</div>;})}
+                            </div>
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     {/* 동별 득표율 + 동별 인구 세로로 */}
