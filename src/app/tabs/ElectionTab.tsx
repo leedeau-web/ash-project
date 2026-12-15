@@ -3,7 +3,6 @@ import { useState, useRef } from "react";
 import {
   PieChart, Pie, Cell, Tooltip as RTooltip, ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend, LabelList,
-  LineChart, Line, ReferenceLine, ReferenceArea, ReferenceDot,
 } from "recharts";
 
 const T = {
@@ -739,7 +738,6 @@ const ELECTED_HISTORY = {
   spe: [
     {d:"17대",p:"한나라당",n:"박계동",c:"pph"},{d:"20대",p:"더불어민주당",n:"최명길",c:"mj"},
     {d:"18대",p:"통합민주당",n:"김성순",c:"mj"},{d:"21대",p:"국민의힘",n:"배현진",c:"pph"},
-    {d:"19대",p:"새누리당",n:"배현진",c:"pph"},
   ],
   spb: [
     {d:"16대",p:"새천년민주당",n:"김성순",c:"mj"},{d:"19대",p:"새누리당",n:"김을동",c:"pph"},
@@ -1138,76 +1136,6 @@ const GM = {
   "0": {label:"참고",      color:"#374151",fill:"#f9fafb",stroke:"#d1d5db"},
 };
 
-const APPROVAL = [
-  {q:"08Q1",lb:"'08①",mb:52},{q:"08Q2",lb:"'08②",mb:24},{q:"08Q3",lb:"'08③",mb:26},{q:"08Q4",lb:"'08④",mb:29},
-  {q:"09Q1",lb:"'09①",mb:35},{q:"09Q2",lb:"'09②",mb:40},{q:"09Q3",lb:"'09③",mb:48},{q:"09Q4",lb:"'09④",mb:47},
-  {q:"10Q1",lb:"'10①",mb:49},{q:"10Q2",lb:"'10②",mb:44},{q:"10Q3",lb:"'10③",mb:46},{q:"10Q4",lb:"'10④",mb:47},
-  {q:"11Q1",lb:"'11①",mb:45},{q:"11Q2",lb:"'11②",mb:38},{q:"11Q3",lb:"'11③",mb:33},{q:"11Q4",lb:"'11④",mb:30},
-  {q:"12Q1",lb:"'12①",mb:27},{q:"12Q2",lb:"'12②",mb:24},{q:"12Q3",lb:"'12③",mb:21},{q:"12Q4",lb:"'12④",mb:24},
-  {q:"13Q1",lb:"'13①",pk:56},{q:"13Q2",lb:"'13②",pk:61},{q:"13Q3",lb:"'13③",pk:67},{q:"13Q4",lb:"'13④",pk:55},
-  {q:"14Q1",lb:"'14①",pk:57},{q:"14Q2",lb:"'14②",pk:43},{q:"14Q3",lb:"'14③",pk:47},{q:"14Q4",lb:"'14④",pk:46},
-  {q:"15Q1",lb:"'15①",pk:31},{q:"15Q2",lb:"'15②",pk:33},{q:"15Q3",lb:"'15③",pk:42},{q:"15Q4",lb:"'15④",pk:45},
-  {q:"16Q1",lb:"'16①",pk:40},{q:"16Q2",lb:"'16②",pk:31},{q:"16Q3",lb:"'16③",pk:35},{q:"16Q4",lb:"'16④",pk:7},
-  {q:"17Q2",lb:"'17②",mn:84},{q:"17Q3",lb:"'17③",mn:77},{q:"17Q4",lb:"'17④",mn:72},
-  {q:"18Q1",lb:"'18①",mn:70},{q:"18Q2",lb:"'18②",mn:72},{q:"18Q3",lb:"'18③",mn:59},{q:"18Q4",lb:"'18④",mn:52},
-  {q:"19Q1",lb:"'19①",mn:47},{q:"19Q2",lb:"'19②",mn:46},{q:"19Q3",lb:"'19③",mn:47},{q:"19Q4",lb:"'19④",mn:44},
-  {q:"20Q1",lb:"'20①",mn:51},{q:"20Q2",lb:"'20②",mn:57},{q:"20Q3",lb:"'20③",mn:50},{q:"20Q4",lb:"'20④",mn:43},
-  {q:"21Q1",lb:"'21①",mn:37},{q:"21Q2",lb:"'21②",mn:34},{q:"21Q3",lb:"'21③",mn:36},{q:"21Q4",lb:"'21④",mn:38},
-  {q:"22Q1",lb:"'22①",mn:38},
-  {q:"22Q2",lb:"'22②",ys:45},{q:"22Q3",lb:"'22③",ys:28},{q:"22Q4",lb:"'22④",ys:32},
-  {q:"23Q1",lb:"'23①",ys:35},{q:"23Q2",lb:"'23②",ys:33},{q:"23Q3",lb:"'23③",ys:33},{q:"23Q4",lb:"'23④",ys:34},
-  {q:"24Q1",lb:"'24①",ys:38},{q:"24Q2",lb:"'24②",ys:24},{q:"24Q3",lb:"'24③",ys:24},{q:"24Q4",lb:"'24④",ys:20},
-  {q:"25Q2",lb:"'25②",lj:58},{q:"25Q3",lb:"'25③",lj:63},{q:"25Q4",lb:"'25④",lj:62},{q:"26Q1",lb:"'26①",lj:66},
-  {q:"26Q2a",lb:"'26②a",lj:65},{q:"26Q2b",lb:"'26②b",lj:47},
-  {q:"26Q3a",lb:"'26③a",lj:54,lj_b:54,lj_o:54,lj_w:54},
-  {q:"26Q3b",lb:"'26③b",lj_b:51,lj_o:58,lj_w:44},
-  {q:"26Q4",lb:"'26④",lj_b:49,lj_o:57,lj_w:40},{q:"27Q1",lb:"'27①",lj_b:47,lj_o:56,lj_w:37},
-  {q:"27Q2",lb:"'27②",lj_b:45,lj_o:55,lj_w:35},{q:"27Q3",lb:"'27③",lj_b:43,lj_o:54,lj_w:33},
-  {q:"27Q4",lb:"'27④",lj_b:41,lj_o:53,lj_w:31},{q:"28Q1",lb:"'28①",lj_b:39,lj_o:52,lj_w:29},
-  {q:"28Q2",lb:"'28②",lj_b:37,lj_o:51,lj_w:27},
-];
-const PC = {mb:"#e84a4a",pk:"#8b5cf6",mn:"#2b6cb0",ys:"#f97316",lj:"#059669"};
-const PL = {mb:"이명박",pk:"박근혜",mn:"문재인",ys:"윤석열",lj:"이재명(실측)"};
-
-// 주요 사건 데이터 - 차트 위 마커/툴팁용
-const EVENTS = [
-  {lb:"'08②",key:"mb",title:"미국산 쇠고기 파동",desc:"광우병 우려 촛불집회 확산으로 지지율 급락",tag:"neg"},
-  {lb:"'11④",key:"mb",title:"한미FTA·반값등록금 논란",desc:"FTA 비준 강행과 대학등록금 시위 확산",tag:"neg"},
-  {lb:"'12①",key:"mb",title:"레임덕 심화",desc:"총선을 앞두고 민간인 사찰 논란 등으로 지지율 최저",tag:"neg"},
-  {lb:"'13③",key:"pk",title:"허니문 정점",desc:"취임 초 고공 지지율 유지",tag:"pos"},
-  {lb:"'14②",key:"pk",title:"세월호 참사",desc:"2014년 4월 세월호 참사 이후 지지율 급락",tag:"neg"},
-  {lb:"'15①",key:"pk",title:"연말정산 파동",desc:"증세 논란과 총리 인준 갈등 등으로 하락",tag:"neg"},
-  {lb:"'16④",key:"pk",title:"최순실 국정농단·탄핵",desc:"국정농단 사태로 지지율 한 자릿수까지 붕괴",tag:"neg"},
-  {lb:"'17②",key:"mn",title:"촛불정부 출범",desc:"탄핵 정국 이후 취임, 역대 최고 지지율 기록",tag:"pos"},
-  {lb:"'18②",key:"mn",title:"남북정상회담",desc:"4·27 판문점 선언으로 지지율 반등",tag:"pos"},
-  {lb:"'19③",key:"mn",title:"조국 사태",desc:"법무부 장관 임명 논란으로 지지율 급락",tag:"neg"},
-  {lb:"'20②",key:"mn",title:"코로나19 초기 대응",desc:"방역 성과와 총선 압승으로 지지율 상승",tag:"pos"},
-  {lb:"'20④",key:"mn",title:"부동산 정책 논란",desc:"집값 급등과 정책 실패 여론으로 하락",tag:"neg"},
-  {lb:"'21①",key:"mn",title:"LH 투기 사태",desc:"공직자 부동산 투기 의혹으로 민심 이반",tag:"neg"},
-  {lb:"'22②",key:"ys",title:"취임, 짧은 허니문",desc:"취임 직후부터 반등 없이 지지율 하락 시작",tag:"neg"},
-  {lb:"'22④",key:"ys",title:"이태원 참사",desc:"10·29 이태원 참사 이후 지지율 정체",tag:"neg"},
-  {lb:"'24④",key:"ys",title:"12·3 비상계엄·탄핵",desc:"비상계엄 선포 및 탄핵소추로 지지율 최저치",tag:"neg"},
-  {lb:"'25②",key:"lj",title:"이재명 정부 출범",desc:"2025년 6월 대통령 취임",tag:"pos"},
-  {lb:"'26①",key:"lj",title:"연초 지지율 고공행진",desc:"외교 성과 등으로 취임 후 최고치 잇단 경신",tag:"pos"},
-  {lb:"'26②a",key:"lj",title:"취임 후 최고치",desc:"중동 위기 대응·코스피 상승 등 경제·안보 성과",tag:"pos"},
-  {lb:"'26②b",key:"lj",title:"6·3 지방선거 관리 부실 사태",desc:"선거 관리 부실 논란과 여당 당권 갈등으로 급락, 취임 후 처음으로 부정평가가 긍정평가 역전",tag:"neg"},
-  {lb:"'26③a",key:"lj",title:"지지율 반등 시작",desc:"하락세 멈추고 소폭 반등, 예측 구간의 출발점",tag:"pos"},
-];
-
-function CTip(props) {
-  const active=props.active; const payload=props.payload;
-  if(!active||!payload||!payload.length) return null;
-  const d=payload[0]&&payload[0].payload;
-  return(
-    <div style={{background:"#fff",border:"1px solid #e2e8f0",borderRadius:8,padding:"8px 12px",fontSize:11}}>
-      <b style={{color:T.text}}>{d?d.lb:""}</b>
-      {payload.filter(function(p){return p.value!=null;}).map(function(p,i){
-        return <div key={i} style={{color:PC[p.dataKey]||T.muted}}>{PL[p.dataKey]||p.dataKey}: <b>{p.value}%</b></div>;
-      })}
-    </div>
-  );
-}
-
 // 원형 그래프 커스텀 레이블
 function PieLabel(props) {
   const {cx,cy,midAngle,outerRadius,percent,name,value}=props;
@@ -1227,7 +1155,6 @@ function PieLabel(props) {
 export default function ElectionTab(){
   const [tab,setTab]=useState("map");
   const [sel,setSel]=useState(null);
-  const [scenario,setScenario]=useState(true);
   const detailRef=useRef(null);
   const [viewMode,setViewMode]=useState("compact"); // "compact"|"detail"
   const mapRef=useRef(null);
@@ -1308,7 +1235,7 @@ export default function ElectionTab(){
   return(
     <div style={{background:T.bg,minHeight:"100vh",fontFamily:"'Apple SD Gothic Neo','Pretendard',sans-serif",color:T.text,width:"calc(100vw - 40px)",marginLeft:"calc(50% - 50vw + 20px)"}}>
       <div style={{background:T.surface,borderBottom:"1px solid "+T.border,padding:"10px 20px",display:"flex",gap:4}}>
-        {[["map","🗺️ 한강벨트 분석"],["ash","📡 23ASH"]].map(function(pair){
+        {[["map","🗺️ 한강벨트 분석"]].map(function(pair){
           const k=pair[0],lb=pair[1];
           return <button key={k} onClick={function(){setTab(k); if(k==="map") setSel(null);}}
             style={{padding:"7px 22px",borderRadius:8,border:"none",cursor:"pointer",fontSize:13,fontWeight:tab===k?700:400,
@@ -1796,99 +1723,6 @@ export default function ElectionTab(){
         </div>
       )}
 
-      {/* 23ASH */}
-      {tab==="ash"&&(
-        <div style={{padding:"24px 32px"}}>
-          <div style={{background:T.surface,borderRadius:16,padding:"24px 16px 20px",border:"1px solid "+T.border}}>
-            <div style={{paddingLeft:16,marginBottom:4,display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-              <span style={{fontSize:16,fontWeight:700}}>📡 역대 대통령 지지율 변화와 주요 사건 (2008~2028)</span>
-              <button onClick={function(){setScenario(function(s){return !s;});}}
-                style={{marginLeft:"auto",padding:"5px 16px",borderRadius:16,border:"1px solid "+T.border,
-                  background:scenario?T.accent:"transparent",color:scenario?"#fff":T.muted,cursor:"pointer",fontSize:12}}>
-                {scenario?"✅ 예측 ON":"예측 OFF"}
-              </button>
-            </div>
-            <div style={{paddingLeft:16,marginBottom:14,fontSize:12,color:T.muted}}>
-              점을 올려보면 각 시점의 주요 사건을 확인할 수 있어요. 이재명 정부는 2026년 7월 현재까지 실측치이며, 이후는 역대 정부 지지율 흐름을 참고한 3가지 예측 시나리오입니다.
-            </div>
-            <ResponsiveContainer width="100%" height={380}>
-              <LineChart data={APPROVAL} margin={{top:8,right:20,left:-10,bottom:8}}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9"/>
-                <XAxis dataKey="lb" tick={{fontSize:9,fill:T.muted}} interval={2}/>
-                <YAxis domain={[0,90]} tickFormatter={function(v){return v+"%";}} tick={{fontSize:11,fill:T.muted}}/>
-                <RTooltip content={function(p){
-                  if(!p.active||!p.payload||!p.payload.length) return null;
-                  const d=p.payload[0].payload;
-                  const ev=EVENTS.filter(function(e){return e.lb===d.lb;});
-                  return <div style={{background:"#fff",border:"1px solid #e2e8f0",borderRadius:8,padding:"10px 12px",fontSize:12,maxWidth:240}}>
-                    <b>{d.lb}</b>
-                    {p.payload.filter(function(x){return x.value!=null;}).map(function(x,i){
-                      return <div key={i} style={{color:PC[x.dataKey]||"#888"}}>{PL[x.dataKey]||x.dataKey}: <b>{x.value}%</b></div>;
-                    })}
-                    {ev.length>0&&<div style={{marginTop:6,paddingTop:6,borderTop:"1px dashed #e2e8f0"}}>
-                      {ev.map(function(e,i){
-                        return <div key={i} style={{marginBottom:i<ev.length-1?4:0}}>
-                          <div style={{fontWeight:700,color:e.tag==="neg"?"#dc2626":"#059669"}}>
-                            {e.tag==="neg"?"🔻":"🔺"} {e.title}
-                          </div>
-                          <div style={{color:T.muted,fontSize:11,marginTop:1}}>{e.desc}</div>
-                        </div>;
-                      })}
-                    </div>}
-                  </div>;
-                }}/>
-                <ReferenceLine y={50} stroke="#e2e8f0" strokeDasharray="4 3"/>
-                <ReferenceLine y={30} stroke="#fecaca" strokeDasharray="3 2"/>
-                {scenario&&<ReferenceArea x1="'26③b" x2="'28②" fill="#f0f4ff" fillOpacity={0.5}/>}
-                {["mb","pk","mn","ys","lj"].map(function(k){
-                  return <Line key={k} type="monotone" dataKey={k} stroke={PC[k]} strokeWidth={2.5} dot={false} connectNulls={false}/>;
-                })}
-                {scenario&&<Line type="monotone" dataKey="lj_o" stroke="#0ea5e9" strokeWidth={2} strokeDasharray="4 3" dot={false} connectNulls={false}/>}
-                {scenario&&<Line type="monotone" dataKey="lj_b" stroke="#059669" strokeWidth={2} strokeDasharray="7 3" dot={false} connectNulls={false}/>}
-                {scenario&&<Line type="monotone" dataKey="lj_w" stroke="#dc2626" strokeWidth={2} strokeDasharray="2 3" dot={false} connectNulls={false}/>}
-                {EVENTS.map(function(e,i){
-                  const row=APPROVAL.filter(function(r){return r.lb===e.lb;})[0];
-                  if(!row) return null;
-                  const y=row[e.key];
-                  if(y==null) return null;
-                  return <ReferenceDot key={i} x={e.lb} y={y} r={5}
-                    fill={e.tag==="neg"?"#dc2626":"#059669"} stroke="#fff" strokeWidth={1.5}/>;
-                })}
-              </LineChart>
-            </ResponsiveContainer>
-            <div style={{display:"flex",gap:16,paddingLeft:16,flexWrap:"wrap",marginTop:6}}>
-              {["이명박","박근혜","문재인","윤석열","이재명(실측)"].map(function(n,i){
-                const cols=["#e84a4a","#8b5cf6","#2b6cb0","#f97316","#059669"];
-                return <div key={n} style={{display:"flex",alignItems:"center",gap:5,fontSize:12}}>
-                  <div style={{width:20,height:3,background:cols[i],borderRadius:2}}/><span style={{color:cols[i],fontWeight:600}}>{n}</span>
-                </div>;
-              })}
-              {scenario&&[["낙관 시나리오","#0ea5e9","4 3"],["기본 시나리오","#059669","7 3"],["비관 시나리오","#dc2626","2 3"]].map(function(s){
-                return <div key={s[0]} style={{display:"flex",alignItems:"center",gap:5,fontSize:12}}>
-                  <svg width="20" height="3"><line x1="0" y1="1.5" x2="20" y2="1.5" stroke={s[1]} strokeWidth="2" strokeDasharray={s[2]}/></svg>
-                  <span style={{color:s[1],fontWeight:600}}>{s[0]}</span>
-                </div>;
-              })}
-              <div style={{display:"flex",alignItems:"center",gap:12,fontSize:12,marginLeft:"auto"}}>
-                <span style={{display:"flex",alignItems:"center",gap:4}}><span style={{width:9,height:9,borderRadius:"50%",background:"#059669",display:"inline-block"}}/>호재</span>
-                <span style={{display:"flex",alignItems:"center",gap:4}}><span style={{width:9,height:9,borderRadius:"50%",background:"#dc2626",display:"inline-block"}}/>악재</span>
-              </div>
-            </div>
-          </div>
-
-          <div style={{background:T.surface,borderRadius:16,padding:"20px 24px",border:"1px solid "+T.border,marginTop:16}}>
-            <div style={{fontSize:15,fontWeight:700,marginBottom:10}}>💡 이재명 정부 지지율, 앞으로 어떻게 움직일까</div>
-            <div style={{fontSize:13,color:T.text,lineHeight:1.7}}>
-              ○ 역대 정부는 예외 없이 취임 초 고공행진 이후 <b>임기 1~2년차에 큰 폭의 조정</b>을 겪었습니다. 계기는 정부마다 달랐지만(세월호, 조국 사태, LH 사태, 이태원 참사 등) 패턴 자체는 반복됐습니다.<br/>
-              ○ 이재명 정부는 취임 후 1년 동안 역대 최고 수준의 지지율(60%대)을 유지하다, 2026년 6·3 지방선거 관리 부실 사태를 기점으로 <b>취임 후 첫 급락</b>을 겪었고 7월 현재 소폭 반등 중입니다.<br/>
-              ○ <b>낙관 시나리오</b>: 반등세가 이어져 임기 내내 50%대 지지율을 유지 (문재인 정부 임기 중반과 유사)<br/>
-              ○ <b>기본 시나리오</b>: 완만한 하락을 거듭하며 임기 후반 30%대 후반까지 하락 (역대 정부 평균 하락 곡선)<br/>
-              ○ <b>비관 시나리오</b>: 스캔들·경제 이슈 등 추가 악재가 겹칠 경우 임기 후반 20%대까지 하락 (윤석열 정부 하락 곡선과 유사)<br/>
-              ☞ 실제 경로는 2026년 하반기 정국 이슈(예: 예산안, 개헌 논의, 지방선거 후폭풍 수습 여부)에 따라 세 시나리오 사이에서 갈릴 것으로 보입니다.
-            </div>
-          </div>
-        </div>
-      )}
       {/* 맨 위로 버튼 */}
       {selD&&(
         <div style={{textAlign:"center",padding:"24px 0 32px",background:T.bg}}>

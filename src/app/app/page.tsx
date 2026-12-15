@@ -8,8 +8,9 @@ const NewsCommentTab  = dynamic(() => import('../tabs/NewsCommentTab'),  { ssr: 
 const CardNewsTab     = dynamic(() => import('../tabs/CardNewsTab'),     { ssr: false });
 const MorningBriefTab = dynamic(() => import('../tabs/MorningBriefTab'), { ssr: false });
 const ElectionTab     = dynamic(() => import('../tabs/ElectionTab'),     { ssr: false });
+const AshTab          = dynamic(() => import('../tabs/AshTab'),          { ssr: false });
 
-type TabId = 'home' | 'news-comment' | 'card-news' | 'morning-brief' | 'election';
+type TabId = 'home' | 'news-comment' | 'card-news' | 'morning-brief' | 'election' | 'ash';
 
 const NAV_TABS: { id: TabId; icon: string; label: string }[] = [
   { id: 'home',          icon: '🏠', label: 'ASH LAB' },
@@ -17,6 +18,7 @@ const NAV_TABS: { id: TabId; icon: string; label: string }[] = [
   { id: 'card-news',     icon: '📇', label: '카드뉴스 제작' },
   { id: 'morning-brief', icon: '📰', label: '조간스크랩 요약' },
   { id: 'election',      icon: '🗺️', label: '선거구 분석' },
+  { id: 'ash',           icon: '📡', label: '23ASH' },
 ];
 
 const PASSWORD = '0917';
@@ -154,6 +156,7 @@ export default function AppPage() {
       case 'card-news':     return <CardNewsTab />;
       case 'morning-brief': return <MorningBriefTab />;
       case 'election':      return <ElectionTab />;
+      case 'ash':           return <AshTab />;
     }
   };
 
