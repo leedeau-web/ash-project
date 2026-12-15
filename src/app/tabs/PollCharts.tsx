@@ -41,6 +41,9 @@ const weekLabel = (mondayT: number) => {
 };
 const addDays = (d: string, n: number) => new Date(ts(d) + n * 86400000).toISOString().slice(0, 10);
 const fmtWeek = (monday: string) => { const L = weekLabel(ts(monday)); return String(L.y).slice(2) + "년 " + L.m + "월 " + L.w + "주"; };
+/** 발표 주 기준 날짜: 리얼미터는 목·금 조사 → 다음 주 월요일 발표라 다음 주로 (보고서 'N월 N주' 표기와 동일).
+ *  한국갤럽(화~목 조사·금 발표), NBS(월~수 조사·목 발표)는 조사 주 = 발표 주 */
+const pubD = (p: { d: string; o: Org }) => (p.o === "rm" ? addDays(weekKey(p.d), 7) : p.d);
 /** 임의 추출용 주 단위 기간: 시작·끝 주의 월요일, 끝 주 일요일까지 포함 */
 function useWeekRange(dates: string[], weeks = 8) {
   const [xs, setXs] = useState(""); const [xe, setXe] = useState("");
@@ -87,6 +90,9 @@ function mergeData(manual: Manual[]) {
 
 /* ───────────────────────── PNG 렌더러 (캔버스, 2배율) ───────────────────────── */
 type Pt = { t: number; v: number };
+/** PNG 글자 배율: VS=수치 라벨, TS=제목·축·범례 (renderPng 호출 때 설정) */
+let VS = 1, TS = 1;
+const fz = (n: number) => Math.round(n * TS * 10) / 10;
 type Ser = { name: string; color: string; dash?: number[]; pts: Pt[]; width?: number };
 type Rect = { x: number; y: number; w: number; h: number };
 
@@ -102,23 +108,23 @@ function niceRange(lo: number, hi: number) {
 
 type Tick = { t: number; label: string; y: number };
 function drawPanel(ctx: CanvasRenderingContext2D, box: Rect, title: string, series: Ser[], tmin: number, tmax: number, ticks: Tick[], yearText: string, labelFont = 11, range?: { a: number; b: number; step: number }, lastOnly = false) {
-  const L = 44, R = 18, Tp = title ? 30 : 8, B = 36;
+  const L = 14 + 30 * TS, R = 18, Tp = title ? 12 + 18 * TS : 8 + 6 * VS, B = 14 + 22 * TS;
   const px = box.x + L, py = box.y + Tp, pw = box.w - L - R, ph = box.h - Tp - B;
   const vals = series.flatMap((s) => s.pts.map((p) => p.v));
   const { a, b, step } = range || (vals.length ? niceRange(Math.min(...vals), Math.max(...vals)) : { a: 0, b: 100, step: 20 });
   const X = (t: number) => px + (tmax === tmin ? pw / 2 : ((t - tmin) / (tmax - tmin)) * pw);
   const Y = (v: number) => py + ph - ((v - a) / (b - a)) * ph;
-  ctx.fillStyle = T.text; ctx.font = "bold 15px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-  if (title) ctx.fillText(title, box.x + L, box.y + 20);
+  ctx.fillStyle = T.text; ctx.font = "bold " + fz(15) + "px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  if (title) ctx.fillText(title, box.x + L, box.y + 4 + 16 * TS);
   // 격자·Y축
-  ctx.lineWidth = 1; ctx.font = "11px " + FONT; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  ctx.lineWidth = 1; ctx.font = fz(11) + "px " + FONT; ctx.textAlign = "right"; ctx.textBaseline = "middle";
   for (let v = a; v <= b + 1e-9; v += step) {
     ctx.strokeStyle = "#e5e7eb"; ctx.beginPath(); ctx.moveTo(px, Y(v)); ctx.lineTo(px + pw, Y(v)); ctx.stroke();
     ctx.fillStyle = T.muted; ctx.fillText(v + "%", px - 6, Y(v));
   }
   ctx.strokeStyle = "#94a3b8"; ctx.beginPath(); ctx.moveTo(px, py + ph); ctx.lineTo(px + pw, py + ph); ctx.stroke();
   // X축 눈금(주차) — 같은 주에 나온 조사는 같은 위치
-  ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillStyle = T.muted; ctx.font = "11px " + FONT;
+  ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillStyle = T.muted; ctx.font = fz(11) + "px " + FONT;
   const lw = Math.max(...ticks.map((k) => ctx.measureText(k.label).width), 1) + 10;
   const every = Math.max(1, Math.ceil(lw / (pw / Math.max(ticks.length, 1)))); // 칸이 좁으면 건너뛰며 표시
   const multiYear = new Set(ticks.map((k) => k.y)).size > 1;
@@ -130,7 +136,7 @@ function drawPanel(ctx: CanvasRenderingContext2D, box: Rect, title: string, seri
     ctx.strokeStyle = "#94a3b8"; ctx.beginPath(); ctx.moveTo(xx, py + ph); ctx.lineTo(xx, py + ph + 4); ctx.stroke();
     if (shown[i]) ctx.fillText(k.label, xx, py + ph + 7);
   });
-  ctx.textAlign = "right"; ctx.fillText(yearText, px + pw, py + ph + 21);
+  ctx.textAlign = "right"; ctx.fillText(yearText, px + pw, py + ph + 7 + 14 * TS);
   // 선
   series.forEach((s) => {
     ctx.strokeStyle = s.color; ctx.lineWidth = s.width || 2.4; ctx.setLineDash(s.dash || []);
@@ -141,7 +147,14 @@ function drawPanel(ctx: CanvasRenderingContext2D, box: Rect, title: string, seri
   // 수치 라벨(겹침 회피)
   const placed: Rect[] = [];
   const hit = (r: Rect) => placed.some((q) => r.x < q.x + q.w && r.x + r.w > q.x && r.y < q.y + q.h && r.y + r.h > q.y);
+  labelFont = Math.round(labelFont * VS * 10) / 10;
   ctx.font = "bold " + labelFont + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  series.forEach((s) => s.pts.forEach((p, i) => { // 점과 선 위에는 라벨을 두지 않음
+    placed.push({ x: X(p.t) - 4, y: Y(p.v) - 4, w: 8, h: 8 });
+    const q = s.pts[i + 1]; if (!q) return;
+    const n = Math.ceil(Math.hypot(X(q.t) - X(p.t), Y(q.v) - Y(p.v)) / 6);
+    for (let k = 1; k < n; k++) { const x = X(p.t) + (X(q.t) - X(p.t)) * k / n, y = Y(p.v) + (Y(q.v) - Y(p.v)) * k / n; placed.push({ x: x - 1.5, y: y - 1.5, w: 3, h: 3 }); }
+  }));
   const items = series.flatMap((s, si) => (lastOnly ? s.pts.slice(-1) : s.pts).map((p) => ({ s, si, p })));
   items.sort((u, v) => u.p.t - v.p.t || v.p.v - u.p.v);
   items.forEach(({ s, p }) => {
@@ -156,11 +169,11 @@ function drawPanel(ctx: CanvasRenderingContext2D, box: Rect, title: string, seri
 }
 
 function legendRow(ctx: CanvasRenderingContext2D, x: number, y: number, maxW: number, items: { name: string; color: string; dash?: number[] }[]) {
-  ctx.font = "12px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.font = fz(12) + "px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "middle";
   let cx = x, cy = y;
   items.forEach((it) => {
     const w = ctx.measureText(it.name).width + 36;
-    if (cx + w > x + maxW) { cx = x; cy += 20; }
+    if (cx + w > x + maxW) { cx = x; cy += 8 + 12 * TS; }
     ctx.strokeStyle = it.color; ctx.lineWidth = 3; ctx.setLineDash(it.dash || []);
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 20, cy); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = T.text; ctx.fillText(it.name, cx + 25, cy); cx += w + 6;
@@ -168,16 +181,16 @@ function legendRow(ctx: CanvasRenderingContext2D, x: number, y: number, maxW: nu
   return cy;
 }
 
-type PngSpec = { title: string; footnote: string; width: number; height: number; panels: { title: string; series: Ser[] }[]; legend: { name: string; color: string; dash?: number[] }[] };
+type PngSpec = { vs?: number; ts?: number; title: string; footnote: string; width: number; height: number; panels: { title: string; series: Ser[] }[]; legend: { name: string; color: string; dash?: number[] }[] };
 function renderPng(spec: PngSpec): HTMLCanvasElement | null {
-  const SC = 2;
+  const SC = 2; VS = spec.vs || 1; TS = spec.ts || 1;
   const c = document.createElement("canvas"); c.width = spec.width * SC; c.height = spec.height * SC;
   const ctx = c.getContext("2d"); if (!ctx) return null;
   ctx.scale(SC, SC); ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, spec.width, spec.height);
-  ctx.fillStyle = T.text; ctx.font = "bold 20px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-  ctx.fillText(spec.title, 24, 34);
-  const legY = 58; const lastY = legendRow(ctx, 24, legY, spec.width - 48, spec.legend);
-  const top = lastY + 16, bottom = spec.height - 30;
+  ctx.fillStyle = T.text; ctx.font = "bold " + fz(20) + "px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.fillText(spec.title, 24, 14 + 20 * TS);
+  const legY = 30 + 28 * TS; const lastY = legendRow(ctx, 24, legY, spec.width - 48, spec.legend);
+  const top = lastY + 8 + 8 * TS, bottom = spec.height - 14 - 16 * TS;
   const n = spec.panels.length, gap = 12;
   const pw = (spec.width - 24 - 12 - gap * (n - 1)) / n;
   // 조사일 → 그 주 월요일. 첫 주~마지막 주를 빈 주까지 포함해 같은 간격으로 배치
@@ -198,7 +211,7 @@ function renderPng(spec: PngSpec): HTMLCanvasElement | null {
   const range = allV.length ? niceRange(Math.min(...allV), Math.max(...allV)) : undefined; // 분할 보기도 같은 Y축
   const sparse = nW / n > 26; // 기간이 길면 수치 라벨은 각 선의 마지막 값만
   panels.forEach((p, i) => drawPanel(ctx, { x: 12 + i * (pw + gap), y: top, w: pw, h: bottom - top }, p.title, p.series, -0.5, nW - 0.5, ticks, yearText, n > 1 ? 10 : 11, range, sparse));
-  ctx.fillStyle = T.muted; ctx.font = "11px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = T.muted; ctx.font = fz(11) + "px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   ctx.fillText(spec.footnote, 24, spec.height - 10);
   return c;
 }
@@ -292,6 +305,7 @@ type View = "analysis" | "export";
 type AP = ApprovalPoll & { manual?: boolean };
 function ApprovalChart({ approval, view }: { approval: AP[]; view: View }) {
   const dates = useMemo(() => Array.from(new Set(approval.map((p) => p.d))).sort(), [approval]);
+  const pdates = useMemo(() => Array.from(new Set(approval.map(pubD))).sort(), [approval]);
   const [orgs, setOrgs] = useState<Record<Org, boolean>>({ gl: true, rm: true, nbs: true });
   const [showNeg, setShowNeg] = useState(false);
   const [start, setStart] = useState(""); const [end, setEnd] = useState("");
@@ -302,35 +316,36 @@ function ApprovalChart({ approval, view }: { approval: AP[]; view: View }) {
     approval.forEach((p) => {
       if (p.d < s0 || p.d > e0) return;
       const t = ts(p.d); const row = m.get(t) || { t };
-      row[p.o] = p.a; if (!isNaN(p.n)) row[p.o + "_n"] = p.n; m.set(t, row);
+      row[p.o] = p.a; if (p.n != null && !isNaN(p.n)) row[p.o + "_n"] = p.n; m.set(t, row);
     });
     return Array.from(m.values()).sort((a, b) => a.t - b.t);
   }, [approval, s0, e0]);
 
   /* 임의 추출(PNG) */
   const [xOrgs, setXOrgs] = useState<Record<Org, boolean>>({ gl: true, rm: true, nbs: true });
-  const { xs0, xe0, xeEnd, setXs, setXe } = useWeekRange(dates);
+  const { xs0, xe0, xeEnd, setXs, setXe } = useWeekRange(pdates);
+  const [sz, setSz] = useState<Size>(DEF_SIZE);
   const [preview, setPreview] = useState("");
   const canvasFor = () => {
     const series: Ser[] = ORGS.filter((o) => xOrgs[o]).map((o) => ({
-      name: ORG_LABEL[o] + (o === "rm" ? " (교차표 환산)" : ""), color: ORG_COLOR[o],
-      pts: approval.filter((p) => p.o === o && p.d >= xs0 && p.d <= xeEnd).map((p) => ({ t: ts(p.d), v: p.a })),
+      name: ORG_LABEL[o], color: ORG_COLOR[o],
+      pts: approval.filter((p) => p.o === o && pubD(p) >= xs0 && pubD(p) <= xeEnd).map((p) => ({ t: ts(pubD(p)), v: p.a })),
     })).filter((s) => s.pts.length);
     if (!series.length) return null;
-    return renderPng({
+    return renderPng({ vs: sz.vs, ts: sz.ts,
       title: "이재명 대통령 국정 지지율 (긍정 평가, %)", width: 1100, height: 560,
-      footnote: "자료: 한국갤럽·리얼미터·NBS 여론조사 결과표(중앙선거여론조사심의위원회 등록). 조사기관별 방식이 달라 직접 비교에 유의."
-        + (approval.some((p) => p.manual && xOrgs[p.o] && p.d >= xs0 && p.d <= xeEnd) ? " ※ 이용자 직접 입력 수치 포함(공식 등록 전 값)." : ""),
+      footnote: "자료: 한국갤럽·NBS 결과표(중앙선거여론조사심의위원회 등록), 리얼미터 주간동향. 리얼미터는 발표 주 기준. 조사기관별 방식이 달라 직접 비교에 유의."
+        + (approval.some((p) => p.manual && xOrgs[p.o] && pubD(p) >= xs0 && pubD(p) <= xeEnd) ? " ※ 이용자 직접 입력 수치 포함(공식 등록 전 값)." : ""),
       panels: [{ title: "", series }], legend: series.map((s) => ({ name: s.name, color: s.color })),
     });
   };
-  useEffect(() => { const c = canvasFor(); setPreview(c ? c.toDataURL("image/png") : ""); /* eslint-disable-next-line */ }, [approval, xOrgs, xs0, xe0]);
+  useEffect(() => { const c = canvasFor(); setPreview(c ? c.toDataURL("image/png") : ""); /* eslint-disable-next-line */ }, [approval, xOrgs, xs0, xe0, sz]);
 
   if (view === "export") return (
     <div style={{ background: T.surface, borderRadius: 16, padding: "20px 4px 20px", border: "1px solid " + T.border }}>
       <div style={{ paddingLeft: 16, fontSize: 16, fontWeight: 700 }}>🏛 이재명 대통령 국정 지지율</div>
-      <ExportBox title="PNG 내보내기" preview={preview} onDownload={() => { const c = canvasFor(); if (c) downloadCanvas(c, "이재명_국정지지율_" + fmtWeek(xs0).replace(/ /g, "") + "-" + fmtWeek(xe0).replace(/ /g, "") + ".png"); }}>
-        <WeekPicker dates={dates} start={xs0} end={xe0} setStart={setXs} setEnd={setXe} />
+      <ExportBox title="PNG 내보내기" sz={sz} setSz={setSz} preview={preview} onDownload={() => { const c = canvasFor(); if (c) downloadCanvas(c, "이재명_국정지지율_" + fmtWeek(xs0).replace(/ /g, "") + "-" + fmtWeek(xe0).replace(/ /g, "") + ".png"); }}>
+        <WeekPicker dates={pdates} start={xs0} end={xe0} setStart={setXs} setEnd={setXe} />
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <span style={{ fontSize: 12, color: T.muted }}>기관</span>
           {ORGS.map((o) => <Chip key={o} on={xOrgs[o]} color={ORG_COLOR[o]} label={ORG_LABEL[o]} onClick={() => setXOrgs((s) => ({ ...s, [o]: !s[o] }))} />)}
@@ -368,18 +383,36 @@ function ApprovalChart({ approval, view }: { approval: AP[]; view: View }) {
       </ResponsiveContainer>
       <div style={{ paddingLeft: 16, marginTop: 6, fontSize: 11, color: T.muted, lineHeight: 1.6 }}>
         ※ 출처: 중앙선거여론조사심의위원회 등록 결과표. 조사기관별 방식이 달라 직접 비교·합산하지 않았습니다.<br />
-        ※ 리얼미터는 등록 통계표에 국정 지지율 표가 없어 '국정평가별 정당지지' 교차표의 사례수로 환산한 값이며 2025년 9월 이후만 있습니다.
+        ※ 리얼미터 국정 지지율은 리얼미터 주간동향 발표치입니다(중앙선거여론조사심의위원회 등록 통계표에는 없음).
       </div>
 
     </div>
   );
 }
 
-function ExportBox(props: { title: string; preview: string; onDownload: () => void; children: any }) {
+type Size = { vs: number; ts: number };
+const DEF_SIZE: Size = { vs: 1.5, ts: 1.2 }; // 보고서용 기본: 수치 150%, 제목·축 120%
+function SizeCtl(props: { label: string; v: number; set: (v: number) => void; min: number; max: number }) {
+  const b = (d: number) => () => props.set(Math.min(props.max, Math.max(props.min, Math.round((props.v + d) * 10) / 10)));
+  const sq = { ...btnS, padding: "2px 10px", fontSize: 15, fontWeight: 700, lineHeight: "20px" } as const;
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: T.muted }}>{props.label}
+      <button style={sq} onClick={b(-0.1)} disabled={props.v <= props.min} aria-label={props.label + " 작게"}>−</button>
+      <b style={{ minWidth: 40, textAlign: "center", color: T.text }}>{Math.round(props.v * 100)}%</b>
+      <button style={sq} onClick={b(0.1)} disabled={props.v >= props.max} aria-label={props.label + " 크게"}>+</button>
+    </span>
+  );
+}
+function ExportBox(props: { title: string; sz: Size; setSz: (s: Size) => void; preview: string; onDownload: () => void; children: any }) {
   return (
     <div style={{ margin: "18px 16px 0", padding: 14, border: "1px dashed #cbd5e1", borderRadius: 12, background: T.soft, display: "flex", flexDirection: "column", gap: 10 }}>
       <b style={{ fontSize: 13 }}>✂ {props.title}</b>
       {props.children}
+      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
+        <SizeCtl label="수치 크기" v={props.sz.vs} set={(v) => props.setSz({ ...props.sz, vs: v })} min={0.7} max={3} />
+        <SizeCtl label="제목·축·범례 크기" v={props.sz.ts} set={(v) => props.setSz({ ...props.sz, ts: v })} min={0.7} max={2.5} />
+        <button style={btnS} onClick={() => props.setSz(DEF_SIZE)}>기본값</button>
+      </div>
       <div>
         <button onClick={props.onDownload} disabled={!props.preview}
           style={{ padding: "8px 18px", borderRadius: 18, border: "none", background: props.preview ? T.accent : "#cbd5e1", color: "#fff", fontSize: 13, fontWeight: 700, cursor: props.preview ? "pointer" : "default" }}>
@@ -397,6 +430,7 @@ function ExportBox(props: { title: string; preview: string; onDownload: () => vo
 type PP = PartyPoll & { manual?: boolean };
 function PartyChart({ party, view }: { party: PP[]; view: View }) {
   const dates = useMemo(() => Array.from(new Set(party.map((p) => p.d))).sort(), [party]);
+  const pdates = useMemo(() => Array.from(new Set(party.map(pubD))).sort(), [party]);
   const [org, setOrg] = useState<Org>("gl");
   const [on, setOn] = useState<Record<PartyKey, boolean>>(() => { const o: any = {}; PARTIES.forEach((p) => { o[p.key] = p.defaultOn; }); return o; });
   const [start, setStart] = useState(""); const [end, setEnd] = useState("");
@@ -410,7 +444,8 @@ function PartyChart({ party, view }: { party: PP[]; view: View }) {
   const [xOrgs, setXOrgs] = useState<Record<Org, boolean>>({ gl: true, rm: false, nbs: false });
   const [xOn, setXOn] = useState<Record<PartyKey, boolean>>(() => { const o: any = {}; PARTIES.forEach((p) => { o[p.key] = p.defaultOn; }); return o; });
   const [mode, setMode] = useState<"overlay" | "split">("overlay");
-  const { xs0, xe0, xeEnd, setXs, setXe } = useWeekRange(dates);
+  const { xs0, xe0, xeEnd, setXs, setXe } = useWeekRange(pdates);
+  const [sz, setSz] = useState<Size>(DEF_SIZE);
   const [preview, setPreview] = useState("");
   const selOrgs = ORGS.filter((o) => xOrgs[o]);
   const selParties = PARTIES.filter((p) => xOn[p.key]);
@@ -420,7 +455,7 @@ function PartyChart({ party, view }: { party: PP[]; view: View }) {
     if (!selOrgs.length || !selParties.length) return null;
     const mk = (o: Org, suffix: boolean): Ser[] => selParties.map((p) => ({
       name: p.label + (suffix ? " · " + ORG_LABEL[o] : ""), color: p.color, dash: suffix ? DASH[o] : p.dash,
-      pts: party.filter((q) => q.o === o && q.d >= xs0 && q.d <= xeEnd && (q as any)[p.key] != null).map((q) => ({ t: ts(q.d), v: (q as any)[p.key] as number })),
+      pts: party.filter((q) => q.o === o && pubD(q) >= xs0 && pubD(q) <= xeEnd && (q as any)[p.key] != null).map((q) => ({ t: ts(pubD(q)), v: (q as any)[p.key] as number })),
     })).filter((s) => s.pts.length);
     let panels: { title: string; series: Ser[] }[];
     let legend: { name: string; color: string; dash?: number[] }[];
@@ -435,20 +470,20 @@ function PartyChart({ party, view }: { party: PP[]; view: View }) {
         : selParties.map((p) => ({ name: p.label, color: p.color, dash: p.dash }));
     }
     if (!panels.some((p) => p.series.length)) return null;
-    return renderPng({
+    return renderPng({ vs: sz.vs, ts: sz.ts,
       title: "정당 지지율 (%)", width: mode === "split" && selOrgs.length > 1 ? 1500 : 1100, height: 600,
       footnote: "자료: " + selOrgs.map((o) => ORG_LABEL[o]).join("·") + " 여론조사 결과표(중앙선거여론조사심의위원회 등록). '무당층'은 없음+모름/응답거절."
-        + (party.some((p) => p.manual && xOrgs[p.o] && p.d >= xs0 && p.d <= xeEnd) ? " ※ 이용자 직접 입력 수치 포함(공식 등록 전 값)." : ""),
+        + (party.some((p) => p.manual && xOrgs[p.o] && pubD(p) >= xs0 && pubD(p) <= xeEnd) ? " ※ 이용자 직접 입력 수치 포함(공식 등록 전 값)." : ""),
       panels, legend,
     });
   };
-  useEffect(() => { const c = canvasFor(); setPreview(c ? c.toDataURL("image/png") : ""); /* eslint-disable-next-line */ }, [party, xOrgs, xOn, mode, xs0, xe0]);
+  useEffect(() => { const c = canvasFor(); setPreview(c ? c.toDataURL("image/png") : ""); /* eslint-disable-next-line */ }, [party, xOrgs, xOn, mode, xs0, xe0, sz]);
 
   if (view === "export") return (
     <div style={{ background: T.surface, borderRadius: 16, padding: "20px 4px 20px", border: "1px solid " + T.border }}>
       <div style={{ paddingLeft: 16, fontSize: 16, fontWeight: 700 }}>🗳 정당 지지율</div>
-      <ExportBox title="PNG 내보내기" preview={preview} onDownload={() => { const c = canvasFor(); if (c) downloadCanvas(c, "정당지지율_" + selOrgs.map((o) => ORG_LABEL[o]).join("-") + "_" + fmtWeek(xs0).replace(/ /g, "") + "-" + fmtWeek(xe0).replace(/ /g, "") + ".png"); }}>
-        <WeekPicker dates={dates} start={xs0} end={xe0} setStart={setXs} setEnd={setXe} />
+      <ExportBox title="PNG 내보내기" sz={sz} setSz={setSz} preview={preview} onDownload={() => { const c = canvasFor(); if (c) downloadCanvas(c, "정당지지율_" + selOrgs.map((o) => ORG_LABEL[o]).join("-") + "_" + fmtWeek(xs0).replace(/ /g, "") + "-" + fmtWeek(xe0).replace(/ /g, "") + ".png"); }}>
+        <WeekPicker dates={pdates} start={xs0} end={xe0} setStart={setXs} setEnd={setXe} />
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <span style={{ fontSize: 12, color: T.muted }}>기관</span>
           {ORGS.map((o) => <Chip key={o} on={xOrgs[o]} color={ORG_COLOR[o]} label={ORG_LABEL[o]} onClick={() => setXOrgs((s) => ({ ...s, [o]: !s[o] }))} />)}
