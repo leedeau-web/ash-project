@@ -54,7 +54,7 @@ function useWeekRange(dates: string[], weeks = 8) {
 const fmtVal = (v: number) => (Math.round(v * 10) / 10).toFixed(1);
 
 /* ───────────────────────── 긴급 수치(수동 입력) ───────────────────────── */
-type Manual = { id: string; d: string; o: Org; a: number | null; dp: number | null; ppp: number | null; cho: number | null; reform: number | null; jinbo: number | null; basic: number | null };
+type Manual = { id: string; d: string; o: Org; a: number | null; n?: number | null; indep?: number | null; dp: number | null; ppp: number | null; cho: number | null; reform: number | null; jinbo: number | null; basic: number | null };
 const LS_KEY = "ashlab_poll_manual_v1";
 function loadManual(): Manual[] {
   try { const s = localStorage.getItem(LS_KEY); return s ? JSON.parse(s) : []; } catch { return []; }
@@ -77,10 +77,10 @@ function mergeData(manual: Manual[]) {
   const party: (PartyPoll & { manual?: boolean })[] = PARTY_POLLS.slice();
   manual.forEach((m) => {
     const k = m.o + weekKey(m.d);
-    if (m.a != null && !offA.has(k)) approval.push({ d: m.d, o: m.o, a: m.a, n: NaN, manual: true });
+    if (m.a != null && !offA.has(k)) approval.push({ d: m.d, o: m.o, a: m.a, n: m.n ?? NaN, manual: true });
     const hasParty = [m.dp, m.ppp, m.cho, m.reform, m.jinbo, m.basic].some((v) => v != null);
     if (hasParty && !offP.has(k)) {
-      party.push({ d: m.d, o: m.o, dp: m.dp, ppp: m.ppp, cho: m.cho, reform: m.reform, jinbo: m.jinbo, basic: m.basic, etc: null, indep: null, manual: true });
+      party.push({ d: m.d, o: m.o, dp: m.dp, ppp: m.ppp, cho: m.cho, reform: m.reform, jinbo: m.jinbo, basic: m.basic, etc: null, indep: m.indep ?? null, manual: true });
     }
   });
   approval.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
@@ -190,7 +190,13 @@ function renderPng(spec: PngSpec): HTMLCanvasElement | null {
   ctx.fillStyle = T.text; ctx.font = "bold " + fz(20) + "px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   ctx.fillText(spec.title, 24, 14 + 20 * TS);
   const legY = 30 + 28 * TS; const lastY = legendRow(ctx, 24, legY, spec.width - 48, spec.legend);
-  const top = lastY + 8 + 8 * TS, bottom = spec.height - 14 - 16 * TS;
+  // 각주: 폭을 넘으면 줄바꿈하고 그만큼 차트 영역을 줄임
+  ctx.font = fz(11) + "px " + FONT;
+  const fnLines: string[] = []; let cur = "";
+  spec.footnote.split(" ").forEach((w) => { const t = cur ? cur + " " + w : w; if (cur && ctx.measureText(t).width > spec.width - 48) { fnLines.push(cur); cur = w; } else cur = t; });
+  if (cur) fnLines.push(cur);
+  const fnH = 14 * TS;
+  const top = lastY + 8 + 8 * TS, bottom = spec.height - 14 - 16 * TS - (fnLines.length - 1) * fnH;
   const n = spec.panels.length, gap = 12;
   const pw = (spec.width - 24 - 12 - gap * (n - 1)) / n;
   // 조사일 → 그 주 월요일. 첫 주~마지막 주를 빈 주까지 포함해 같은 간격으로 배치
@@ -212,7 +218,7 @@ function renderPng(spec: PngSpec): HTMLCanvasElement | null {
   const sparse = nW / n > 26; // 기간이 길면 수치 라벨은 각 선의 마지막 값만
   panels.forEach((p, i) => drawPanel(ctx, { x: 12 + i * (pw + gap), y: top, w: pw, h: bottom - top }, p.title, p.series, -0.5, nW - 0.5, ticks, yearText, n > 1 ? 10 : 11, range, sparse));
   ctx.fillStyle = T.muted; ctx.font = fz(11) + "px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-  ctx.fillText(spec.footnote, 24, spec.height - 10);
+  fnLines.forEach((l, i) => ctx.fillText(l, 24, spec.height - 10 - (fnLines.length - 1 - i) * fnH));
   return c;
 }
 function downloadCanvas(c: HTMLCanvasElement, name: string) {
@@ -542,12 +548,12 @@ function PartyChart({ party, view }: { party: PP[]; view: View }) {
 
 /* ───────────────────────── 긴급 수치 수동 입력 ───────────────────────── */
 function ManualPanel(props: { manual: Manual[]; setManual: (m: Manual[]) => void; today: string }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [f, setF] = useState<Record<string, string>>({ d: props.today, o: "gl" });
   const num = (k: string) => { const v = (f[k] || "").trim(); return v === "" || isNaN(Number(v)) ? null : Number(v); };
   const apply = () => {
     if (!f.d) return;
-    const m: Manual = { id: f.o + "_" + f.d, d: f.d, o: f.o as Org, a: num("a"), dp: num("dp"), ppp: num("ppp"), cho: num("cho"), reform: num("reform"), jinbo: num("jinbo"), basic: num("basic") };
+    const m: Manual = { id: f.o + "_" + f.d, d: f.d, o: f.o as Org, a: num("a"), n: num("n"), indep: num("indep"), dp: num("dp"), ppp: num("ppp"), cho: num("cho"), reform: num("reform"), jinbo: num("jinbo"), basic: num("basic") };
     const next = props.manual.filter((x) => x.id !== m.id).concat(m);
     props.setManual(next);
   };
@@ -568,12 +574,24 @@ function ManualPanel(props: { manual: Manual[]; setManual: (m: Manual[]) => void
               <input type="date" value={f.d || ""} onChange={(e) => setF((s) => ({ ...s, d: e.target.value }))} style={selS} /></label>
             <label style={{ display: "flex", flexDirection: "column", fontSize: 11, color: T.muted, gap: 3 }}>조사기관
               <select value={f.o} onChange={(e) => setF((s) => ({ ...s, o: e.target.value }))} style={selS}>{ORGS.map((o) => <option key={o} value={o}>{ORG_LABEL[o]}</option>)}</select></label>
-            {fld("a", "국정 지지율(긍정)")}{fld("dp", "더불어민주당")}{fld("ppp", "국민의힘")}{fld("cho", "조국혁신당")}{fld("reform", "개혁신당")}{fld("jinbo", "진보당")}{fld("basic", "기본소득당")}
+            {fld("a", "국정 긍정")}{fld("n", "국정 부정")}{fld("dp", "더불어민주당")}{fld("ppp", "국민의힘")}{fld("cho", "조국혁신당")}{fld("reform", "개혁신당")}{fld("jinbo", "진보당")}{fld("basic", "기본소득당")}{fld("indep", "무당층")}
           </div>
+          {f.d && (() => {
+            const draft: Manual = { id: "", d: f.d, o: f.o as Org, a: num("a"), dp: num("dp"), ppp: num("ppp"), cho: num("cho"), reform: num("reform"), jinbo: num("jinbo"), basic: num("basic") };
+            const wk = fmtWeek(f.o === "rm" ? addDays(weekKey(f.d), 7) : weekKey(f.d));
+            const k = f.o + weekKey(f.d);
+            const clash = (draft.a != null && OFF_A.has(k)) || ([draft.dp, draft.ppp, draft.cho, draft.reform, draft.jinbo, draft.basic].some((v) => v != null) && OFF_P.has(k));
+            return (
+              <div style={{ fontSize: 12, color: clash ? "#b45309" : T.muted }}>
+                → 그래프에는 <b style={{ color: T.text }}>{wk}</b>로 표시됩니다.
+                {clash && " 이 주에는 이미 " + ORG_LABEL[f.o as Org] + " 공식 데이터가 있어 공식 값이 우선 적용됩니다(입력값은 표시되지 않음)."}
+              </div>
+            );
+          })()}
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
             <button onClick={apply} style={{ padding: "7px 16px", borderRadius: 16, border: "none", background: T.accent, color: "#fff", fontWeight: 700, fontSize: 12, cursor: "pointer" }}>그래프에 반영</button>
             <button onClick={() => props.setManual([])} style={btnS}>입력값 모두 지우기</button>
-            <span style={{ fontSize: 11, color: T.muted }}>빈칸은 값 없음으로 처리됩니다. 같은 기관·같은 주의 정식 데이터가 들어오면 정식 데이터가 우선합니다.</span>
+            <span style={{ fontSize: 11, color: T.muted }}>빈칸은 값 없음으로 처리됩니다. 예) 한국갤럽은 발표일(금) 또는 조사 종료일(목) 아무거나 넣어도 같은 주로 들어갑니다. 정식 결과표가 등록되면 정식 데이터가 우선합니다.</span>
           </div>
           {props.manual.length > 0 && (
             <div style={{ fontSize: 11, color: T.muted, display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
@@ -602,7 +620,7 @@ export default function PollCharts({ view = "analysis" }: { view?: View }) {
   useEffect(() => { setManualState(loadManual()); }, []);
   const setManual = (m: Manual[]) => { setManualState(m); saveManual(m); };
   const { approval, party } = useMemo(() => mergeData(view === "export" ? manual : []), [manual, view]);
-  const today = party.length ? party[party.length - 1].d : new Date().toISOString().slice(0, 10);
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); // 한국 시간 오늘
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
       {view === "export" && <ManualPanel manual={manual} setManual={setManual} today={today} />}
